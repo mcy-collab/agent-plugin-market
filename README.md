@@ -9,6 +9,7 @@
 | [文游剧场](https://github.com/mcy-collab/theater-mcp/tree/e364948f79ea381be75eb25acbe165d05d304847) | 已公开的文游剧场 MCP | 原仓库说明 |
 | [社媒阅读](https://github.com/mcy-collab/note-reader-mcp/tree/3c6e3ad4f5109207a523905bdf0cad19ee679dc5) | 已公开的阅读 MCP | 原仓库说明 |
 | [叠时 MCP](https://github.com/mcy-collab/dieshi-mcp/tree/5ee71038bd4884163df39fcd3f2764a913423057) | 已公开的记忆 MCP | 原仓库说明 |
+| [心潮视觉演示](开源插件/heartwave-visuals.md) | 四页离线互动：双星共振、心绪、梦境月历、示例记录 | 下载 HTML 后直接打开；MIT，无后端 |
 
 前三个既有公开项目（文游剧场、社媒阅读、叠时 MCP）保留原地址、版本及各自许可；本目录通过固定提交的 Git 子模块收录，不修改、迁移或关闭原仓库。
 
