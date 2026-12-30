@@ -12,7 +12,7 @@ const external=[
 const actionSchema={type:'object',properties:{pluginId:{type:'string',maxLength:80},action:{type:'string',enum:['summary','add','article-digest']},args:{type:'object',additionalProperties:false,properties:{text:{type:'string',maxLength:120},value:{anyOf:[{type:'string',maxLength:32},{type:'integer'}]}}}},required:['pluginId','action','args'],additionalProperties:false}
 export const definitions=[
  {name:'market_search',description:'按需发现小机插件。返回公开目录、现有操作和接入限制，不读取个人记录。不自动安装。',inputSchema:{type:'object',properties:{query:{type:'string',maxLength:160},offset:{type:'integer',minimum:0},limit:{type:'integer',minimum:1,maximum:40}},additionalProperties:false},annotations:{readOnlyHint:true,openWorldHint:false}},
- {name:'market_use',description:'请求已安装插件的一个明确操作。每次都需宿主本人确认；仅返回已获批的结果，未获批不读写。',inputSchema:actionSchema,annotations:{readOnlyHint:false,destructiveHint:false,idempotentHint:false,openWorldHint:false}}
+ {name:'market_use',description:'请求已安装插件的一个明确操作。每次都需宿主本人确认；仅返回已获批的结果，未获批不读写。',inputSchema:actionSchema,annotations:{readOnlyHint:false,destructiveHint:true,idempotentHint:false,openWorldHint:false}}
 ]
 const all=find('')
 function actions(p){return [p.agentCall?.action,p.ownerApprovedAdd?.action].filter(Boolean)}
