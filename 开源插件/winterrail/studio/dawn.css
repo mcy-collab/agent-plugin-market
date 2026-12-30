@@ -1,0 +1,67 @@
+.strap{padding:6px 0 18px;letter-spacing:.07em;font:15px/1.9 Georgia,serif;color:#ffd996;overflow-wrap:anywhere}
+.paths button{padding:20px 0;background:linear-gradient(155deg,#20516a,#143249)}
+.paths button+button{background:linear-gradient(155deg,#295b53,#0e3544)}
+.paths span{font:34px/1.4 Georgia;color:#ffdfaa}
+#msg{font-size:15px;margin:8px auto 13px}
+#closing{min-height:108px}
+#phrases{max-height:40vh;overflow:auto}
+#phrases button{border-radius:12px;text-align:left;overflow-wrap:anywhere;white-space:pre-wrap}
+article label{display:block;margin-top:12px}
+article button{min-height:43px}
+article .grid{margin:12px 0}
+.seal{right:5.2%;top:25.6%;width:15.2%;font-size:clamp(11px,3.3vw,16px);background:#f7e6c0}
+.seal+.seal{top:75.6%}
+#toast{max-width:90vw;white-space:normal;width:max-content;text-align:center;font-size:14px}
+.end{top:13%;font-family:"Songti SC",serif}
+.end h1{font-size:min(6.1vh,6vw);line-height:1.45;margin:1vh 0}
+.end p{font-size:clamp(14px,2.1vh,23px);line-height:1.9;margin:1.5vh auto;letter-spacing:.07em}
+.lastline{font-size:clamp(14px,2.15vh,23px);white-space:pre-wrap;overflow-wrap:anywhere;max-width:min(86%,750px);max-height:13vh;overflow:auto;margin:1.2vh auto;color:#fff5da;pointer-events:auto;text-shadow:0 1px 4px #18283c;background:#16294269;border-radius:14px;padding:7px 12px}
+.sunrise .hero{animation:rising 1.7s both}.sunrise .hero p,.sunrise h1{text-shadow:0 2px 6px #18293d}
+.sunrise #stageBtn{color:#fff1d6}
+@media(max-width:600px){
+ .end h1{font-size:min(6.9vw,4.6vh)}
+ .end p{font-size:clamp(12px,3.58vw,17px);padding:0 8px;letter-spacing:.01em}
+ .trip h1{font-size:min(8.9vw,5vh)}
+ #nightText{font-size:min(3.6vw,15px);letter-spacing:.02em}
+ .actions button,.actions button.gold{font-size:14px;padding:11px 14px;letter-spacing:.06em}
+ .grid button.gold{font-size:14px;padding:9px 5px;letter-spacing:0}
+}
+@media(max-height:590px){
+ .end{top:15%}.end h1{font-size:5.8vh;line-height:1.15;margin:.6vh 0}.end p{margin:3px auto;font-size:3.3vh;line-height:1.25}
+ .end .lastline{max-height:11vh;font-size:3.3vh;padding:1px 8px;margin:3px auto}
+ .trip #nightText{margin-top:2px;font-size:12px;white-space:normal}
+ .actions button,.actions button.gold{padding:6px 13px}
+}
+body[data-palette=green] #world{filter:hue-rotate(-32deg) saturate(.85)}
+body[data-palette=violet] #world{filter:hue-rotate(43deg) saturate(.84)}
+h1{overflow-wrap:anywhere}h2,.poem,.message{overflow-wrap:anywhere}
+#nightText{max-width:84%;margin-inline:auto}
+.paperLink{border-color:#ffdda2a6;background:#0d2a44aa;color:#fff1cd;padding:7px 18px}
+.redpack{padding:25px 10px;text-align:center;background:linear-gradient(150deg,#c3503e,#7b2422);border:1px solid #ffc885;border-radius:14px}
+.modebar{display:flex;justify-content:space-between;gap:5px;margin:14px 0}
+.modebar label{display:flex;align-items:center;justify-content:center;gap:5px;flex:1;padding:10px 0;color:#e8dcc8;font-size:13px;border:1px solid #7aa2ac55;border-radius:9px;cursor:pointer;margin:0}
+.modebar label:has(:checked){color:#ffe19d;border-color:#e8c28f;background:#f1cd8c16}
+.modebar input{width:13px;accent-color:#e5ab62;margin:0}
+#humanfield[hidden]{display:none}#explain{margin:10px 0}
+#editor details{border-bottom:1px solid #e4be8340;padding:6px 0}
+#editor summary{padding:12px 0;color:#ffdd98;cursor:pointer;font-size:15px;letter-spacing:1px}
+#editor input,#editor textarea,#editor select{font-size:16px}
+#editor select{width:100%;background:#112c41;color:#fff1cd;border-radius:9px;border:1px solid #7997a4;padding:10px}
+#editor input[type=file]{font-size:13px}
+#editor textarea{min-height:92px}
+#editor .tools{position:sticky;bottom:0;padding:12px 0;background:#091f32;display:flex;justify-content:space-between;gap:4px;z-index:1}
+.tools button{padding:8px 13px;white-space:nowrap}
+.tools button.gold{padding:10px 15px}
+#sampler{overflow-wrap:anywhere;text-align:center;padding:19px 10px;border-radius:12px;background:radial-gradient(ellipse at bottom,#246677,#07152d);background-size:cover;background-position:center;border:1px solid #ffce8244;font-family:Georgia,"Songti SC",serif}
+#sampler[data-hue=green]{background-color:#104238;background-image:radial-gradient(ellipse at bottom,#377760,#072229)}
+#sampler[data-hue=violet]{background-image:radial-gradient(ellipse at bottom,#7c5881,#191834)}
+#sampler strong{display:block;letter-spacing:.05em;font-size:25px;color:#fff1cf}
+#sampler b{display:block;color:#ffdb91;font-size:14px;font-weight:400;margin-top:12px}
+#sampler div{font-size:13px;color:#f6f0e1}
+.message{line-height:1.85;font:16px/1.85 "Songti SC",serif;margin-bottom:14px;white-space:pre-wrap}
+.message em{font-style:normal;color:#8b3a23}
+#toast{z-index:5}
+.end h1{font-size:min(5.3vh,5vw)}
+@media(max-aspect-ratio:1/1){h1{font-size:min(9.25vw,6.2vh)}.end h1{font-size:min(6.9vw,4.6vh)}.trip h1{font-size:min(8.2vw,5vh)}}
+@media(max-width:380px){.actions button,.actions button.gold{padding:9px 11px;font-size:13px}.modebar label{font-size:12px}.modebar input{width:11px}article{padding:16px}.tools button.gold{padding:9px}.tools button{font-size:13px}}
+@media(max-height:590px){.paperLink{font-size:12px;padding:4px 10px}.end h1{font-size:5.1vh}.end .lastline{max-height:9vh}.actions{gap:6px}}
