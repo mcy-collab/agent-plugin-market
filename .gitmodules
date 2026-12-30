@@ -1,0 +1,9 @@
+[submodule "theater-mcp"]
+    path = 开源插件/theater-mcp
+    url = https://github.com/mcy-collab/theater-mcp.git
+[submodule "note-reader-mcp"]
+    path = 开源插件/note-reader-mcp
+    url = https://github.com/mcy-collab/note-reader-mcp.git
+[submodule "dieshi-mcp"]
+    path = 开源插件/dieshi-mcp
+    url = https://github.com/mcy-collab/dieshi-mcp.git

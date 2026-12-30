@@ -1,0 +1,65 @@
+:root{--bg:#f5f4ed;--paper:#fffefa;--ink:#193633;--quiet:#52675f;--line:#d9dfd7;--accent:#11675a;--wash:#dfebe2}
+body.dark{--bg:#112521;--paper:#1c3531;--ink:#eef5ef;--quiet:#b4cac5;--line:#3c5952;--accent:#8bdac0;--wash:#2a4941;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:auto;padding:0 5vw 60px;max-width:1340px;background:var(--bg);color:var(--ink);font:15px/1.65 system-ui;overflow-wrap:anywhere}
+header,article,nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:25px 0;border-bottom:1px solid var(--line)}
+header b{letter-spacing:2px}
+main{display:grid;grid-template-columns:2fr 1fr;gap:5vw}
+h1{font:600 clamp(29px,4vw,48px)/1.25 serif;margin:36px 0 24px}
+h2{font-size:20px;margin-top:30px}
+small,p,summary{color:var(--quiet)}
+p{margin:6px 0 14px}
+input,select,button{border:1px solid var(--line);background:var(--paper);color:inherit;padding:10px 13px;border-radius:11px;font:inherit;max-width:100%;margin:4px 5px 4px 0}
+input{width:100%}
+#query{padding:16px 20px;font-size:17px}
+button,select,summary{cursor:pointer}
+button:hover,select:hover{border-color:var(--accent)}
+button.primary,#status:not(:empty){color:var(--paper);background:var(--accent)}
+#tabs{margin:12px 0}
+article,.slot,dialog{padding:20px;background:var(--paper);border:1px solid var(--line);border-radius:18px;margin-bottom:12px}
+article b{font-size:18px}article p{margin:4px 0}
+article button{flex-shrink:0}
+.slot{background:var(--wash);min-height:125px}
+.slot select{width:76%}
+.slot div{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+dialog{width:min(540px,94vw);max-height:88dvh;color:inherit;padding:26px;margin:auto}
+dialog::backdrop{background:#09252285}
+#close{float:right}
+#status:not(:empty){position:fixed;bottom:20px;left:50%;transform:translateX(-50%);padding:10px 18px;border-radius:16px}
+#warn{color:var(--accent);font-weight:bold}
+nav{border-top:1px solid var(--line);padding:8px 0}
+nav button{flex-shrink:0}
+pre{white-space:pre-wrap;word-break:break-word}
+@media(max-width:750px){main{display:block}header small{max-width:45%}article{padding:14px}dialog{padding:17px}aside{border-top:1px solid var(--line)}}
+#slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+.slot{grid-column:1/-1;margin:0;overflow:auto;height:220px}
+.slot:first-child{grid-column:1;height:186px;padding:12px}
+.slot:last-child{height:345px}
+.slot:first-child select{width:100%;padding:6px}
+.slot:first-child button{font-size:13px;padding:6px}
+dialog.wide{width:min(760px,96vw)}
+#spotlight:not([hidden]){display:flex;justify-content:space-between;align-items:center;padding:21px 26px;border-radius:18px;background:var(--wash);margin-bottom:14px;gap:8px}
+#spotlight h3{margin:6px 0;font-size:23px}
+#spotlight p{margin:0;font-size:14px}
+#spotlight button{flex-shrink:0}
+#filters{display:flex;flex-wrap:wrap;margin-bottom:15px}
+#filters button,#layouts button{font-size:14px;padding:6px 11px}
+#filters button:not(.primary){background:transparent;border-color:transparent}
+#filters button:hover{border-color:var(--accent)}
+.daily .totals{color:var(--accent)}
+.daily .entry,.daily .roll{background:var(--wash);border-radius:15px;padding:16px;margin:14px 0}
+.daily h4{margin:0 0 6px}
+.fieldgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.fieldgrid label{display:block;color:var(--quiet);font-size:14px}
+.fieldgrid .across{grid-column:1/-1}
+.fieldgrid select,.fieldgrid input,.fieldgrid textarea{width:100%;display:block;color:var(--ink);margin-right:0;min-width:0;font-size:16px}
+.fieldgrid textarea{min-height:116px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--paper);resize:vertical;font-family:inherit}
+.record{padding:16px 0;border-bottom:1px solid var(--line)}
+.record b{display:block;font-weight:600;margin-bottom:6px}
+.record button,.deleteCheck button{padding:6px 12px;font-size:14px}
+.record details{padding:6px 0}
+.record pre{font:inherit;background:var(--wash);border-radius:12px;padding:16px}
+#warn:not(:empty){position:sticky;bottom:0;background:var(--paper);border:1px solid var(--line);padding:10px 14px;border-radius:12px}
+@media(max-width:540px){.fieldgrid{grid-template-columns:minmax(0,1fr)}#spotlight:not([hidden]){padding:16px}#spotlight h3{font-size:20px}#spotlight p{font-size:12px}.daily .entry{padding:12px}.slot:first-child{height:200px}.daily .entry input[type=datetime-local]{appearance:none}}
+.backup{padding:14px 0}.backup summary{color:var(--accent)}

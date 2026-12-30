@@ -1,0 +1,223 @@
+{
+  "schemaVersion": 1,
+  "catalogId": "zhixu-personal-market",
+  "source": "github",
+  "plugins": [
+    {
+      "id": "zhixu.todo",
+      "name": "待办",
+      "description": "记下要做的事，点一下勾销",
+      "version": "1.1.0",
+      "kind": "card-template",
+      "permissions": [],
+      "preview": "仅预览 · 安装须另行确认 记下要做的事，点一下勾销"
+    },
+    {
+      "id": "zhixu.agenda",
+      "name": "日程",
+      "description": "按本地时间排列约会与会议",
+      "version": "1.1.0",
+      "kind": "card-template",
+      "permissions": [],
+      "preview": "仅预览 · 安装须另行确认 按本地时间排列约会与会议"
+    },
+    {
+      "id": "zhixu.progress",
+      "name": "任务进度",
+      "description": "记录项目完成百分比",
+      "version": "1.1.0",
+      "kind": "card-template",
+      "permissions": [],
+      "preview": "仅预览 · 安装须另行确认 记录项目完成百分比"
+    },
+    {
+      "id": "zhixu.brief",
+      "name": "每日简报",
+      "description": "汇总已安装的待办、今日日程与进度，只在此页计算",
+      "version": "1.1.0",
+      "kind": "card-template",
+      "permissions": [],
+      "preview": "仅预览 · 安装须另行确认 汇总已安装的待办、今日日程与进度，只在此页计算"
+    },
+    {
+      "id": "zhixu.weather",
+      "name": "天气手记",
+      "description": "手填地点与气温，保留观测记录，无实时预报",
+      "version": "1.1.0",
+      "kind": "card-template",
+      "permissions": [],
+      "preview": "仅预览 · 安装须另行确认 手填地点与气温，保留观测记录，无实时预报"
+    },
+    {
+      "id": "zhixu.memo",
+      "name": "便签",
+      "description": "随手写一句，保留记录",
+      "version": "1.1.0",
+      "kind": "card-template",
+      "permissions": [],
+      "preview": "仅预览 · 安装须另行确认 随手写一句，保留记录"
+    },
+    {
+      "id": "zhixu.focus",
+      "name": "专注",
+      "description": "倒计时，关页回来按结束时间续算",
+      "version": "1.1.0",
+      "kind": "card-template",
+      "permissions": [],
+      "preview": "仅预览 · 安装须另行确认 倒计时，关页回来按结束时间续算"
+    },
+    {
+      "id": "zhixu.habit",
+      "name": "习惯",
+      "description": "按本地日期打卡，同一天只计一次",
+      "version": "1.1.0",
+      "kind": "card-template",
+      "permissions": [],
+      "preview": "仅预览 · 安装须另行确认 按本地日期打卡，同一天只计一次"
+    },
+    {
+      "id": "zhixu.countdown",
+      "name": "倒计时",
+      "description": "显示离目标日期还有几天",
+      "version": "1.1.0",
+      "kind": "card-template",
+      "permissions": [],
+      "preview": "仅预览 · 安装须另行确认 显示离目标日期还有几天"
+    },
+    {
+      "id": "zhixu.study",
+      "name": "学业",
+      "description": "记录科目与学习分钟数，累计时长",
+      "version": "1.1.0",
+      "kind": "card-template",
+      "permissions": [],
+      "preview": "仅预览 · 安装须另行确认 记录科目与学习分钟数，累计时长"
+    },
+    {
+      "id": "zhixu.commute",
+      "name": "通勤",
+      "description": "按手填路线与耗时估算从现在出发的到达时间，不取定位",
+      "version": "1.1.0",
+      "kind": "card-template",
+      "permissions": [],
+      "preview": "仅预览 · 安装须另行确认 按手填路线与耗时估算从现在出发的到达时间，不取定位"
+    },
+    {
+      "id": "zhixu.collect",
+      "name": "收录草稿",
+      "description": "手动输入房间别名和节选，只留在此浏览器，不投递、不读聊天",
+      "version": "1.1.0",
+      "kind": "card-template",
+      "permissions": [],
+      "preview": "仅预览 · 安装须另行确认 手动输入房间别名和节选，只留在此浏览器，不投递、不读聊天"
+    },
+    {
+      "id": "zhixu.activity",
+      "name": "AI 工作动态",
+      "description": "仅显示宿主提供的当前活动任务，有任务才上卡",
+      "version": "1.1.0",
+      "kind": "card-template",
+      "permissions": [],
+      "preview": "仅预览 · 安装须另行确认 仅显示宿主提供的当前活动任务，有任务才上卡"
+    },
+    {
+      "id": "zhixu.reader",
+      "name": "社媒阅读与分析",
+      "description": "抖音、小红书、公众号公开链接用本机启动器。粘贴正文或导出快照，提要、核查提示与多篇对比。",
+      "version": "1.2.0",
+      "kind": "card-template",
+      "permissions": [],
+      "preview": "仅预览 · 安装须另行确认 抖音、小红书、公众号公开链接用本机启动器。粘贴正文或导出快照，提要、核查提示与多篇对比。"
+    },
+    {
+      "id": "zhixu.skin",
+      "name": "夜色",
+      "description": "独立深色主题，卸载恢复浅色",
+      "version": "1.1.0",
+      "kind": "card-template",
+      "permissions": [],
+      "preview": "仅预览 · 安装须另行确认 独立深色主题，卸载恢复浅色"
+    },
+    {
+      "id": "zhixu.board",
+      "name": "专业看板",
+      "description": "单独展开三个固定槽位的完整内容",
+      "version": "1.1.0",
+      "kind": "card-template",
+      "permissions": [],
+      "preview": "仅预览 · 安装须另行确认 单独展开三个固定槽位的完整内容"
+    },
+    {
+      "id": "zhixu.pantry",
+      "name": "食材库存",
+      "description": "按标注日期排序，按份扣减，区分用完与到期。",
+      "version": "1.1.0",
+      "kind": "card-template",
+      "permissions": [],
+      "preview": "仅预览 · 安装须另行确认 按标注日期排序，按份扣减，区分用完与到期。"
+    },
+    {
+      "id": "zhixu.menu",
+      "name": "随机菜单",
+      "description": "在自选菜谱中抽一道，也可单次用本机库存筛选。",
+      "version": "1.1.0",
+      "kind": "card-template",
+      "permissions": [],
+      "preview": "仅预览 · 安装须另行确认 在自选菜谱中抽一道，也可单次用本机库存筛选。"
+    },
+    {
+      "id": "zhixu.ledger",
+      "name": "家庭记账",
+      "description": "以分为单位按月计算收支和分类合计。只手动录入。",
+      "version": "1.1.0",
+      "kind": "card-template",
+      "permissions": [],
+      "preview": "仅预览 · 安装须另行确认 以分为单位按月计算收支和分类合计。只手动录入。"
+    },
+    {
+      "id": "zhixu.parcel",
+      "name": "快递取件",
+      "description": "按预计日期看包裹，一键切换运输状态。无需快递账号。",
+      "version": "1.1.0",
+      "kind": "card-template",
+      "permissions": [],
+      "preview": "仅预览 · 安装须另行确认 按预计日期看包裹，一键切换运输状态。无需快递账号。"
+    },
+    {
+      "id": "zhixu.journey",
+      "name": "旅行路书",
+      "description": "安排各站到达时间、停留时长与预算，识别时间冲突。",
+      "version": "1.1.0",
+      "kind": "card-template",
+      "permissions": [],
+      "preview": "仅预览 · 安装须另行确认 安排各站到达时间、停留时长与预算，识别时间冲突。"
+    },
+    {
+      "id": "zhixu.shelf",
+      "name": "我的书架",
+      "description": "按页码算阅读进度，保留书摘和读后感。",
+      "version": "1.1.0",
+      "kind": "card-template",
+      "permissions": [],
+      "preview": "仅预览 · 安装须另行确认 按页码算阅读进度，保留书摘和读后感。"
+    },
+    {
+      "id": "zhixu.pets",
+      "name": "宠物照料",
+      "description": "安排喂食、梳毛、散步等日常事项，完成后可按天顺延。",
+      "version": "1.1.0",
+      "kind": "card-template",
+      "permissions": [],
+      "preview": "仅预览 · 安装须另行确认 安排喂食、梳毛、散步等日常事项，完成后可按天顺延。"
+    },
+    {
+      "id": "zhixu.subscription",
+      "name": "订阅管家",
+      "description": "按原始日期推算下次续费，计算年支出。不会发起扣款。",
+      "version": "1.1.0",
+      "kind": "card-template",
+      "permissions": [],
+      "preview": "仅预览 · 安装须另行确认 按原始日期推算下次续费，计算年支出。不会发起扣款。"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+// All entries below are invented fixtures.
+module.exports={
+ pantry:{title:'番茄',qty:2,unit:'个',date:'2099-03-01'},
+ menu:{title:'番茄拌饭',needs:'番茄',method:'示例菜谱'},
+ ledger:{title:'样例午餐',type:'支出',amount:'16.50',category:'餐饮',date:'2030-02-01'},
+ parcel:{title:'练习本',carrier:'示例速递',tail:'1024',date:'2030-02-01',status:'运输中'},
+ journey:{title:'图书馆',start:'2030-02-01T10:00',mins:60,amount:'20.10',note:'西侧入口'},
+ shelf:{title:'灯塔与云',pages:300,page:120,note:'第二章'},
+ pets:{title:'小花',task:'梳毛',start:'2030-02-01T10:00',days:2},
+ subscription:{title:'阅读会员',amount:'15.90',period:'每月',date:'2024-01-31'},
+ knowledge:{title:'种子发芽',tags:'自然,观察',body:'第七天出现新叶。',source:'模拟观察簿'},
+ shopping:{title:'纸巾',qty:3,amount:'2.35'},
+ packing:{title:'遮阳帽',category:'背包',qty:1},
+ course:{title:'色彩课',weekday:'周一',start:'09:00',end:'10:00',room:'画室'},
+ grade:{title:'绘画',score:87,max:100,weight:2},
+ chores:{title:'洗碗',names:'甲,乙,丙',date:'2030-03-01',days:2},
+ borrow:{title:'图册',direction:'借出',who:'同学',date:'2030-02-12'},
+ warranty:{title:'台灯',date:'2030-03-01',place:'抽屉'},
+ worldtime:{title:'海外时钟',city:'伦敦'},
+ flash:{title:'绿色的互补色',answer:'示例答案'},
+ content:{title:'春日散步',platform:'小红书',start:'2030-02-12T09:30',status:'灵感',note:'拍柳芽'},
+ performance:{title:'创作试验',platform:'抖音',views:1000,likes:52,replies:3,saves:14,shares:1},
+ script:{title:'口播试录',body:'一二三四五六七八九十。',speed:60,pause:1}
+}

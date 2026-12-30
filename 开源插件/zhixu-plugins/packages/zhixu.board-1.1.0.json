@@ -1,0 +1,1 @@
+{"id":"zhixu.board","manifestVersion":1,"version":"1.1.0","name":"专业看板","description":"单独展开三个固定槽位的完整内容","keywords":"看板 专业版 大屏","ownerApprovedAdd":null,"defaultEnabled":false,"distribution":{"kind":"declarative","containsExecutable":false},"permissions":["ui.expandSlots"],"sizes":[],"agentCall":null}

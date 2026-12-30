@@ -1,0 +1,1769 @@
+{
+  "schemaVersion": 1,
+  "catalogId": "zhixu-official",
+  "plugins": [
+    {
+      "id": "zhixu.todo",
+      "manifestVersion": 1,
+      "version": "1.1.0",
+      "name": "待办",
+      "description": "记下要做的事，点一下勾销",
+      "keywords": "清单 提醒我 要做 买菜 事务 todo",
+      "ownerApprovedAdd": {
+        "action": "add",
+        "approval": "explicit-owner-one-time",
+        "input": {
+          "text": "1..120",
+          "value": "empty string"
+        }
+      },
+      "defaultEnabled": false,
+      "distribution": {
+        "kind": "declarative",
+        "containsExecutable": false
+      },
+      "permissions": [
+        "own.records.readwrite"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "agentCall": {
+        "action": "summary",
+        "approval": "explicit-owner-one-time",
+        "maxResults": 10,
+        "input": {}
+      }
+    },
+    {
+      "id": "zhixu.agenda",
+      "manifestVersion": 1,
+      "version": "1.1.0",
+      "name": "日程",
+      "description": "按本地时间排列约会与会议",
+      "keywords": "日历 安排 会议 行程 明天",
+      "ownerApprovedAdd": {
+        "action": "add",
+        "approval": "explicit-owner-one-time",
+        "input": {
+          "text": "1..120",
+          "value": "YYYY-MM-DDTHH:mm"
+        }
+      },
+      "defaultEnabled": false,
+      "distribution": {
+        "kind": "declarative",
+        "containsExecutable": false
+      },
+      "permissions": [
+        "own.records.readwrite"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "agentCall": {
+        "action": "summary",
+        "approval": "explicit-owner-one-time",
+        "maxResults": 10,
+        "input": {}
+      }
+    },
+    {
+      "id": "zhixu.progress",
+      "manifestVersion": 1,
+      "version": "1.1.0",
+      "name": "任务进度",
+      "description": "记录项目完成百分比",
+      "keywords": "进度 项目 任务 到哪了",
+      "ownerApprovedAdd": {
+        "action": "add",
+        "approval": "explicit-owner-one-time",
+        "input": {
+          "text": "1..120",
+          "value": "integer 0..100"
+        }
+      },
+      "defaultEnabled": false,
+      "distribution": {
+        "kind": "declarative",
+        "containsExecutable": false
+      },
+      "permissions": [
+        "own.records.readwrite"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "agentCall": {
+        "action": "summary",
+        "approval": "explicit-owner-one-time",
+        "maxResults": 10,
+        "input": {}
+      }
+    },
+    {
+      "id": "zhixu.brief",
+      "manifestVersion": 1,
+      "version": "1.1.0",
+      "name": "每日简报",
+      "description": "汇总已安装的待办、今日日程与进度，只在此页计算",
+      "keywords": "日报 早报 今天 简报",
+      "ownerApprovedAdd": null,
+      "defaultEnabled": false,
+      "distribution": {
+        "kind": "declarative",
+        "containsExecutable": false
+      },
+      "permissions": [
+        "todo.read",
+        "agenda.read",
+        "progress.read"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "agentCall": {
+        "action": "summary",
+        "approval": "explicit-owner-one-time",
+        "maxResults": 10,
+        "input": {}
+      }
+    },
+    {
+      "id": "zhixu.weather",
+      "manifestVersion": 1,
+      "version": "1.1.0",
+      "name": "天气手记",
+      "description": "手填地点与气温，保留观测记录，无实时预报",
+      "keywords": "天气 气温 温度 下雨",
+      "ownerApprovedAdd": null,
+      "defaultEnabled": false,
+      "distribution": {
+        "kind": "declarative",
+        "containsExecutable": false
+      },
+      "permissions": [
+        "own.records.readwrite"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "agentCall": {
+        "action": "summary",
+        "approval": "explicit-owner-one-time",
+        "maxResults": 10,
+        "input": {}
+      }
+    },
+    {
+      "id": "zhixu.memo",
+      "manifestVersion": 1,
+      "version": "1.1.0",
+      "name": "便签",
+      "description": "随手写一句，保留记录",
+      "keywords": "笔记 随手记 备忘",
+      "ownerApprovedAdd": {
+        "action": "add",
+        "approval": "explicit-owner-one-time",
+        "input": {
+          "text": "1..120",
+          "value": "empty string"
+        }
+      },
+      "defaultEnabled": false,
+      "distribution": {
+        "kind": "declarative",
+        "containsExecutable": false
+      },
+      "permissions": [
+        "own.records.readwrite"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "agentCall": {
+        "action": "summary",
+        "approval": "explicit-owner-one-time",
+        "maxResults": 10,
+        "input": {}
+      }
+    },
+    {
+      "id": "zhixu.focus",
+      "manifestVersion": 1,
+      "version": "1.1.0",
+      "name": "专注",
+      "description": "倒计时，关页回来按结束时间续算",
+      "keywords": "番茄 计时 专心",
+      "ownerApprovedAdd": null,
+      "defaultEnabled": false,
+      "distribution": {
+        "kind": "declarative",
+        "containsExecutable": false
+      },
+      "permissions": [
+        "own.records.readwrite"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "agentCall": {
+        "action": "summary",
+        "approval": "explicit-owner-one-time",
+        "maxResults": 10,
+        "input": {}
+      }
+    },
+    {
+      "id": "zhixu.habit",
+      "manifestVersion": 1,
+      "version": "1.1.0",
+      "name": "习惯",
+      "description": "按本地日期打卡，同一天只计一次",
+      "keywords": "打卡 喝水 运动",
+      "ownerApprovedAdd": null,
+      "defaultEnabled": false,
+      "distribution": {
+        "kind": "declarative",
+        "containsExecutable": false
+      },
+      "permissions": [
+        "own.records.readwrite"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "agentCall": {
+        "action": "summary",
+        "approval": "explicit-owner-one-time",
+        "maxResults": 10,
+        "input": {}
+      }
+    },
+    {
+      "id": "zhixu.countdown",
+      "manifestVersion": 1,
+      "version": "1.1.0",
+      "name": "倒计时",
+      "description": "显示离目标日期还有几天",
+      "keywords": "纪念日 还有几天 倒数",
+      "ownerApprovedAdd": {
+        "action": "add",
+        "approval": "explicit-owner-one-time",
+        "input": {
+          "text": "1..120",
+          "value": "YYYY-MM-DD"
+        }
+      },
+      "defaultEnabled": false,
+      "distribution": {
+        "kind": "declarative",
+        "containsExecutable": false
+      },
+      "permissions": [
+        "own.records.readwrite"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "agentCall": {
+        "action": "summary",
+        "approval": "explicit-owner-one-time",
+        "maxResults": 10,
+        "input": {}
+      }
+    },
+    {
+      "id": "zhixu.study",
+      "manifestVersion": 1,
+      "version": "1.1.0",
+      "name": "学业",
+      "description": "记录科目与学习分钟数，累计时长",
+      "keywords": "学习 课程 学时",
+      "ownerApprovedAdd": {
+        "action": "add",
+        "approval": "explicit-owner-one-time",
+        "input": {
+          "text": "1..120",
+          "value": "minutes 1..1440"
+        }
+      },
+      "defaultEnabled": false,
+      "distribution": {
+        "kind": "declarative",
+        "containsExecutable": false
+      },
+      "permissions": [
+        "own.records.readwrite"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "agentCall": {
+        "action": "summary",
+        "approval": "explicit-owner-one-time",
+        "maxResults": 10,
+        "input": {}
+      }
+    },
+    {
+      "id": "zhixu.commute",
+      "manifestVersion": 1,
+      "version": "1.1.0",
+      "name": "通勤",
+      "description": "按手填路线与耗时估算从现在出发的到达时间，不取定位",
+      "keywords": "上班 下班 路线 多久 到达",
+      "ownerApprovedAdd": null,
+      "defaultEnabled": false,
+      "distribution": {
+        "kind": "declarative",
+        "containsExecutable": false
+      },
+      "permissions": [
+        "own.records.readwrite"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "agentCall": {
+        "action": "summary",
+        "approval": "explicit-owner-one-time",
+        "maxResults": 10,
+        "input": {}
+      }
+    },
+    {
+      "id": "zhixu.collect",
+      "manifestVersion": 1,
+      "version": "1.1.0",
+      "name": "收录草稿",
+      "description": "手动输入房间别名和节选，只留在此浏览器，不投递、不读聊天",
+      "keywords": "记忆 收录 保存片段 房间",
+      "ownerApprovedAdd": null,
+      "defaultEnabled": false,
+      "distribution": {
+        "kind": "declarative",
+        "containsExecutable": false
+      },
+      "permissions": [
+        "own.records.readwrite"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "agentCall": null
+    },
+    {
+      "id": "zhixu.activity",
+      "manifestVersion": 1,
+      "version": "1.1.0",
+      "name": "AI 工作动态",
+      "description": "仅显示宿主提供的当前活动任务，有任务才上卡",
+      "keywords": "动态 小机 工作",
+      "ownerApprovedAdd": null,
+      "defaultEnabled": false,
+      "distribution": {
+        "kind": "declarative",
+        "containsExecutable": false
+      },
+      "permissions": [
+        "host.activeTasks.read"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "agentCall": {
+        "action": "summary",
+        "approval": "explicit-owner-one-time",
+        "maxResults": 10,
+        "input": {}
+      }
+    },
+    {
+      "id": "zhixu.reader",
+      "manifestVersion": 1,
+      "version": "1.2.0",
+      "name": "社媒阅读与分析",
+      "description": "抖音、小红书、公众号公开链接用本机启动器。粘贴正文或导出快照，提要、核查提示与多篇对比。",
+      "keywords": "小红书 微信 公众号 抖音 分享 快照 社媒 一键分析 一键阅读 外部阅读 视频号 微博 快手 哔哩哔哩 知乎 文案 分析 爆款 提要 社交媒体",
+      "ownerApprovedAdd": null,
+      "defaultEnabled": false,
+      "distribution": {
+        "kind": "declarative",
+        "containsExecutable": false
+      },
+      "permissions": [
+        "fetch_xiaohongshu_note",
+        "fetch_wechat_article",
+        "read_douyin_share",
+        "read_douyin_snapshot",
+        "compare_douyin_snapshots"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "agentCall": {
+        "action": "article-digest",
+        "approval": "explicit-owner-one-time",
+        "maxResults": 1,
+        "input": {}
+      },
+      "optionalPermissions": [
+        "article.digest.once",
+        "knowledge.add.once",
+        "content.add.once"
+      ]
+    },
+    {
+      "id": "zhixu.skin",
+      "manifestVersion": 1,
+      "version": "1.1.0",
+      "name": "夜色",
+      "description": "独立深色主题，卸载恢复浅色",
+      "keywords": "皮肤 主题 深色 夜间",
+      "ownerApprovedAdd": null,
+      "defaultEnabled": false,
+      "distribution": {
+        "kind": "declarative",
+        "containsExecutable": false
+      },
+      "permissions": [
+        "ui.theme"
+      ],
+      "sizes": [],
+      "agentCall": null
+    },
+    {
+      "id": "zhixu.board",
+      "manifestVersion": 1,
+      "version": "1.1.0",
+      "name": "专业看板",
+      "description": "单独展开三个固定槽位的完整内容",
+      "keywords": "看板 专业版 大屏",
+      "ownerApprovedAdd": null,
+      "defaultEnabled": false,
+      "distribution": {
+        "kind": "declarative",
+        "containsExecutable": false
+      },
+      "permissions": [
+        "ui.expandSlots"
+      ],
+      "sizes": [],
+      "agentCall": null
+    },
+    {
+      "id": "zhixu.pantry",
+      "manifestVersion": 1,
+      "version": "1.1.0",
+      "name": "食材库存",
+      "description": "按标注日期排序，按份扣减，区分用完与到期。",
+      "keywords": "冰箱 食材 库存 保质期 到期 临期 买了菜",
+      "group": "居家",
+      "fields": [
+        {
+          "name": "title",
+          "label": "食材",
+          "type": "text",
+          "max": 80,
+          "optional": false
+        },
+        {
+          "name": "qty",
+          "label": "数量",
+          "type": "integer",
+          "min": 1,
+          "max": 100000,
+          "initial": 1
+        },
+        {
+          "name": "unit",
+          "label": "单位",
+          "type": "select",
+          "values": [
+            "份",
+            "个",
+            "盒",
+            "袋",
+            "瓶",
+            "克",
+            "千克",
+            "包"
+          ]
+        },
+        {
+          "name": "date",
+          "label": "包装标注的到期日",
+          "type": "date"
+        }
+      ],
+      "ownerApprovedAdd": null,
+      "defaultEnabled": false,
+      "distribution": {
+        "kind": "declarative",
+        "containsExecutable": false
+      },
+      "permissions": [
+        "own.records.readwrite"
+      ],
+      "optionalPermissions": [],
+      "privateCard": false,
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "agentCall": {
+        "action": "summary",
+        "approval": "explicit-owner-one-time",
+        "maxResults": 10,
+        "input": {}
+      }
+    },
+    {
+      "id": "zhixu.menu",
+      "manifestVersion": 1,
+      "version": "1.1.0",
+      "name": "随机菜单",
+      "description": "在自选菜谱中抽一道，也可单次用本机库存筛选。",
+      "keywords": "吃什么 随机菜单 抽菜 晚饭 菜谱 做饭 食谱",
+      "group": "居家",
+      "fields": [
+        {
+          "name": "title",
+          "label": "菜名",
+          "type": "text",
+          "max": 80,
+          "optional": false
+        },
+        {
+          "name": "needs",
+          "label": "主要食材（用逗号隔开）",
+          "type": "text",
+          "max": 200,
+          "optional": false
+        },
+        {
+          "name": "method",
+          "label": "做法或备注",
+          "type": "textarea",
+          "max": 1000
+        }
+      ],
+      "ownerApprovedAdd": null,
+      "defaultEnabled": false,
+      "distribution": {
+        "kind": "declarative",
+        "containsExecutable": false
+      },
+      "permissions": [
+        "own.records.readwrite"
+      ],
+      "optionalPermissions": [
+        "pantry.names.once"
+      ],
+      "privateCard": false,
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "agentCall": {
+        "action": "summary",
+        "approval": "explicit-owner-one-time",
+        "maxResults": 10,
+        "input": {}
+      }
+    },
+    {
+      "id": "zhixu.ledger",
+      "manifestVersion": 1,
+      "version": "1.1.0",
+      "name": "家庭记账",
+      "description": "以分为单位按月计算收支和分类合计。只手动录入。",
+      "keywords": "家庭记账 收支 花销 账本 开销 账单 财务 支出 收入",
+      "group": "账务",
+      "fields": [
+        {
+          "name": "title",
+          "label": "项目",
+          "type": "text",
+          "max": 80,
+          "optional": false
+        },
+        {
+          "name": "type",
+          "label": "方向",
+          "type": "select",
+          "values": [
+            "支出",
+            "收入"
+          ]
+        },
+        {
+          "name": "amount",
+          "label": "金额（元）",
+          "type": "money",
+          "zero": false
+        },
+        {
+          "name": "category",
+          "label": "分类",
+          "type": "select",
+          "values": [
+            "餐饮",
+            "出行",
+            "居住",
+            "购物",
+            "学习",
+            "娱乐",
+            "工作",
+            "其他"
+          ]
+        },
+        {
+          "name": "date",
+          "label": "日期",
+          "type": "date"
+        }
+      ],
+      "ownerApprovedAdd": null,
+      "defaultEnabled": false,
+      "distribution": {
+        "kind": "declarative",
+        "containsExecutable": false
+      },
+      "permissions": [
+        "own.records.readwrite"
+      ],
+      "optionalPermissions": [],
+      "privateCard": true,
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "agentCall": null
+    },
+    {
+      "id": "zhixu.parcel",
+      "manifestVersion": 1,
+      "version": "1.1.0",
+      "name": "快递取件",
+      "description": "按预计日期看包裹，一键切换运输状态。无需快递账号。",
+      "keywords": "快递 包裹 取件 驿站 物流 收货",
+      "group": "居家",
+      "fields": [
+        {
+          "name": "title",
+          "label": "包裹别名",
+          "type": "text",
+          "max": 80,
+          "optional": false
+        },
+        {
+          "name": "carrier",
+          "label": "快递公司",
+          "type": "text",
+          "max": 32,
+          "optional": true
+        },
+        {
+          "name": "tail",
+          "label": "运单末四位（选填）",
+          "type": "text",
+          "max": 4,
+          "optional": true
+        },
+        {
+          "name": "date",
+          "label": "预计到达日",
+          "type": "date"
+        },
+        {
+          "name": "status",
+          "label": "状态",
+          "type": "select",
+          "values": [
+            "待发货",
+            "运输中",
+            "待取件",
+            "已签收"
+          ]
+        }
+      ],
+      "ownerApprovedAdd": null,
+      "defaultEnabled": false,
+      "distribution": {
+        "kind": "declarative",
+        "containsExecutable": false
+      },
+      "permissions": [
+        "own.records.readwrite"
+      ],
+      "optionalPermissions": [],
+      "privateCard": true,
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "agentCall": null
+    },
+    {
+      "id": "zhixu.journey",
+      "manifestVersion": 1,
+      "version": "1.1.0",
+      "name": "旅行路书",
+      "description": "安排各站到达时间、停留时长与预算，识别时间冲突。",
+      "keywords": "旅游 路书 旅行 行程 景点 路线 旅程",
+      "group": "出行",
+      "fields": [
+        {
+          "name": "title",
+          "label": "地点或行程",
+          "type": "text",
+          "max": 80,
+          "optional": false
+        },
+        {
+          "name": "start",
+          "label": "到达时间",
+          "type": "datetime-local"
+        },
+        {
+          "name": "mins",
+          "label": "停留分钟",
+          "type": "integer",
+          "min": 1,
+          "max": 1440,
+          "initial": 60
+        },
+        {
+          "name": "amount",
+          "label": "预计花费（元）",
+          "type": "money",
+          "zero": true
+        },
+        {
+          "name": "note",
+          "label": "备注",
+          "type": "text",
+          "max": 200,
+          "optional": true
+        }
+      ],
+      "ownerApprovedAdd": null,
+      "defaultEnabled": false,
+      "distribution": {
+        "kind": "declarative",
+        "containsExecutable": false
+      },
+      "permissions": [
+        "own.records.readwrite"
+      ],
+      "optionalPermissions": [],
+      "privateCard": true,
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "agentCall": null
+    },
+    {
+      "id": "zhixu.shelf",
+      "manifestVersion": 1,
+      "version": "1.1.0",
+      "name": "我的书架",
+      "description": "按页码算阅读进度，保留书摘和读后感。",
+      "keywords": "读书 书架 小说 阅读进度 藏书 书签",
+      "group": "学习",
+      "fields": [
+        {
+          "name": "title",
+          "label": "书名",
+          "type": "text",
+          "max": 80,
+          "optional": false
+        },
+        {
+          "name": "pages",
+          "label": "总页数",
+          "type": "integer",
+          "min": 1,
+          "max": 100000,
+          "initial": 1
+        },
+        {
+          "name": "page",
+          "label": "已读页数",
+          "type": "integer",
+          "min": 0,
+          "max": 100000,
+          "initial": 0
+        },
+        {
+          "name": "note",
+          "label": "阅读笔记",
+          "type": "text",
+          "max": 800,
+          "optional": true
+        }
+      ],
+      "ownerApprovedAdd": null,
+      "defaultEnabled": false,
+      "distribution": {
+        "kind": "declarative",
+        "containsExecutable": false
+      },
+      "permissions": [
+        "own.records.readwrite"
+      ],
+      "optionalPermissions": [],
+      "privateCard": false,
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "agentCall": {
+        "action": "summary",
+        "approval": "explicit-owner-one-time",
+        "maxResults": 10,
+        "input": {}
+      }
+    },
+    {
+      "id": "zhixu.pets",
+      "manifestVersion": 1,
+      "version": "1.1.0",
+      "name": "宠物照料",
+      "description": "安排喂食、梳毛、散步等日常事项，完成后可按天顺延。",
+      "keywords": "宠物 猫咪 狗狗 小狗 喂食 遛狗 铲屎",
+      "group": "居家",
+      "fields": [
+        {
+          "name": "title",
+          "label": "宠物昵称",
+          "type": "text",
+          "max": 80,
+          "optional": false
+        },
+        {
+          "name": "task",
+          "label": "照料事项",
+          "type": "text",
+          "max": 80,
+          "optional": false
+        },
+        {
+          "name": "start",
+          "label": "下次照料时间",
+          "type": "datetime-local"
+        },
+        {
+          "name": "days",
+          "label": "重复间隔（天，0 表示单次）",
+          "type": "integer",
+          "min": 0,
+          "max": 365,
+          "initial": 1
+        }
+      ],
+      "ownerApprovedAdd": null,
+      "defaultEnabled": false,
+      "distribution": {
+        "kind": "declarative",
+        "containsExecutable": false
+      },
+      "permissions": [
+        "own.records.readwrite"
+      ],
+      "optionalPermissions": [],
+      "privateCard": false,
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "agentCall": {
+        "action": "summary",
+        "approval": "explicit-owner-one-time",
+        "maxResults": 10,
+        "input": {}
+      }
+    },
+    {
+      "id": "zhixu.subscription",
+      "manifestVersion": 1,
+      "version": "1.1.0",
+      "name": "订阅管家",
+      "description": "按原始日期推算下次续费，计算年支出。不会发起扣款。",
+      "keywords": "会员 订阅 自动续费 续订 月费 年费 续费",
+      "group": "账务",
+      "fields": [
+        {
+          "name": "title",
+          "label": "订阅名称",
+          "type": "text",
+          "max": 80,
+          "optional": false
+        },
+        {
+          "name": "amount",
+          "label": "每期金额（元）",
+          "type": "money",
+          "zero": false
+        },
+        {
+          "name": "period",
+          "label": "周期",
+          "type": "select",
+          "values": [
+            "每月",
+            "每年"
+          ]
+        },
+        {
+          "name": "date",
+          "label": "首个计费日",
+          "type": "date"
+        }
+      ],
+      "ownerApprovedAdd": null,
+      "defaultEnabled": false,
+      "distribution": {
+        "kind": "declarative",
+        "containsExecutable": false
+      },
+      "permissions": [
+        "own.records.readwrite"
+      ],
+      "optionalPermissions": [],
+      "privateCard": true,
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "agentCall": null
+    },
+    {
+      "id": "zhixu.knowledge",
+      "manifestVersion": 1,
+      "version": "1.1.0",
+      "name": "知识库",
+      "description": "用标题、标签和全文检索卡片，可保留手填来源。",
+      "keywords": "知识库 知识卡 资料 标签 全文检索 学习笔记 摘录 文献",
+      "group": "学习",
+      "fields": [
+        {
+          "name": "title",
+          "label": "条目标题",
+          "type": "text",
+          "max": 80,
+          "optional": false
+        },
+        {
+          "name": "tags",
+          "label": "标签（逗号隔开）",
+          "type": "text",
+          "max": 160,
+          "optional": true
+        },
+        {
+          "name": "body",
+          "label": "内容",
+          "type": "textarea",
+          "max": 6000
+        },
+        {
+          "name": "source",
+          "label": "来源说明（选填）",
+          "type": "text",
+          "max": 300,
+          "optional": true
+        }
+      ],
+      "ownerApprovedAdd": null,
+      "defaultEnabled": false,
+      "distribution": {
+        "kind": "declarative",
+        "containsExecutable": false
+      },
+      "permissions": [
+        "own.records.readwrite"
+      ],
+      "optionalPermissions": [],
+      "privateCard": true,
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "agentCall": null
+    },
+    {
+      "id": "zhixu.shopping",
+      "manifestVersion": 1,
+      "version": "1.1.0",
+      "name": "采购清单",
+      "description": "按数量和单价估算购物总额，勾选后显示剩余预算需求。",
+      "keywords": "购物 采购清单 买东西 购物车 超市 买菜清单",
+      "group": "居家",
+      "fields": [
+        {
+          "name": "title",
+          "label": "物品",
+          "type": "text",
+          "max": 80,
+          "optional": false
+        },
+        {
+          "name": "qty",
+          "label": "数量",
+          "type": "integer",
+          "min": 1,
+          "max": 9999,
+          "initial": 1
+        },
+        {
+          "name": "amount",
+          "label": "预计单价（元）",
+          "type": "money",
+          "zero": true
+        }
+      ],
+      "ownerApprovedAdd": null,
+      "defaultEnabled": false,
+      "distribution": {
+        "kind": "declarative",
+        "containsExecutable": false
+      },
+      "permissions": [
+        "own.records.readwrite"
+      ],
+      "optionalPermissions": [],
+      "privateCard": false,
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "agentCall": {
+        "action": "summary",
+        "approval": "explicit-owner-one-time",
+        "maxResults": 10,
+        "input": {}
+      }
+    },
+    {
+      "id": "zhixu.packing",
+      "manifestVersion": 1,
+      "version": "1.1.0",
+      "name": "行李清单",
+      "description": "按行李类别打包，检查还缺什么。",
+      "keywords": "行李 出门 打包 收纳 出差 旅行清单",
+      "group": "出行",
+      "fields": [
+        {
+          "name": "title",
+          "label": "物品",
+          "type": "text",
+          "max": 80,
+          "optional": false
+        },
+        {
+          "name": "category",
+          "label": "放在哪里",
+          "type": "select",
+          "values": [
+            "随身",
+            "背包",
+            "行李箱",
+            "出门前确认"
+          ]
+        },
+        {
+          "name": "qty",
+          "label": "数量",
+          "type": "integer",
+          "min": 1,
+          "max": 1000,
+          "initial": 1
+        }
+      ],
+      "ownerApprovedAdd": null,
+      "defaultEnabled": false,
+      "distribution": {
+        "kind": "declarative",
+        "containsExecutable": false
+      },
+      "permissions": [
+        "own.records.readwrite"
+      ],
+      "optionalPermissions": [],
+      "privateCard": false,
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "agentCall": {
+        "action": "summary",
+        "approval": "explicit-owner-one-time",
+        "maxResults": 10,
+        "input": {}
+      }
+    },
+    {
+      "id": "zhixu.course",
+      "manifestVersion": 1,
+      "version": "1.1.0",
+      "name": "每周课表",
+      "description": "按星期和上课时间排序，检查重叠课程。",
+      "keywords": "课表 上课 课程表 每周 课程 校园",
+      "group": "学习",
+      "fields": [
+        {
+          "name": "title",
+          "label": "课程",
+          "type": "text",
+          "max": 80,
+          "optional": false
+        },
+        {
+          "name": "weekday",
+          "label": "星期",
+          "type": "select",
+          "values": [
+            "周一",
+            "周二",
+            "周三",
+            "周四",
+            "周五",
+            "周六",
+            "周日"
+          ]
+        },
+        {
+          "name": "start",
+          "label": "开始",
+          "type": "time"
+        },
+        {
+          "name": "end",
+          "label": "结束",
+          "type": "time"
+        },
+        {
+          "name": "room",
+          "label": "教室",
+          "type": "text",
+          "max": 60,
+          "optional": true
+        }
+      ],
+      "ownerApprovedAdd": null,
+      "defaultEnabled": false,
+      "distribution": {
+        "kind": "declarative",
+        "containsExecutable": false
+      },
+      "permissions": [
+        "own.records.readwrite"
+      ],
+      "optionalPermissions": [],
+      "privateCard": false,
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "agentCall": {
+        "action": "summary",
+        "approval": "explicit-owner-one-time",
+        "maxResults": 10,
+        "input": {}
+      }
+    },
+    {
+      "id": "zhixu.grade",
+      "manifestVersion": 1,
+      "version": "1.1.0",
+      "name": "成绩试算",
+      "description": "按各科得分、满分和权重计算百分制加权均分。",
+      "keywords": "成绩 学分 加权 平均分 考试 分数",
+      "group": "学习",
+      "fields": [
+        {
+          "name": "title",
+          "label": "科目",
+          "type": "text",
+          "max": 80,
+          "optional": false
+        },
+        {
+          "name": "score",
+          "label": "得分",
+          "type": "integer",
+          "min": 0,
+          "max": 10000,
+          "initial": 80
+        },
+        {
+          "name": "max",
+          "label": "满分",
+          "type": "integer",
+          "min": 1,
+          "max": 10000,
+          "initial": 100
+        },
+        {
+          "name": "weight",
+          "label": "权重",
+          "type": "integer",
+          "min": 1,
+          "max": 1000,
+          "initial": 1
+        }
+      ],
+      "ownerApprovedAdd": null,
+      "defaultEnabled": false,
+      "distribution": {
+        "kind": "declarative",
+        "containsExecutable": false
+      },
+      "permissions": [
+        "own.records.readwrite"
+      ],
+      "optionalPermissions": [],
+      "privateCard": true,
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "agentCall": null
+    },
+    {
+      "id": "zhixu.chores",
+      "manifestVersion": 1,
+      "version": "1.1.0",
+      "name": "家务轮值",
+      "description": "按名单自动轮换下一位，完成后更新下一次日期。",
+      "keywords": "值日 家务 分工 清洁 轮班 打扫",
+      "group": "居家",
+      "fields": [
+        {
+          "name": "title",
+          "label": "家务",
+          "type": "text",
+          "max": 80,
+          "optional": false
+        },
+        {
+          "name": "names",
+          "label": "轮值别名（逗号隔开）",
+          "type": "text",
+          "max": 140,
+          "optional": false
+        },
+        {
+          "name": "date",
+          "label": "下次日期",
+          "type": "date"
+        },
+        {
+          "name": "days",
+          "label": "间隔天数",
+          "type": "integer",
+          "min": 1,
+          "max": 365,
+          "initial": 7
+        }
+      ],
+      "ownerApprovedAdd": null,
+      "defaultEnabled": false,
+      "distribution": {
+        "kind": "declarative",
+        "containsExecutable": false
+      },
+      "permissions": [
+        "own.records.readwrite"
+      ],
+      "optionalPermissions": [],
+      "privateCard": true,
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "agentCall": null
+    },
+    {
+      "id": "zhixu.borrow",
+      "manifestVersion": 1,
+      "version": "1.1.0",
+      "name": "借还登记",
+      "description": "借出与借入分开记录，标出归还日期。",
+      "keywords": "借出 借入 借还 还书 归还",
+      "group": "居家",
+      "fields": [
+        {
+          "name": "title",
+          "label": "物品",
+          "type": "text",
+          "max": 80,
+          "optional": false
+        },
+        {
+          "name": "direction",
+          "label": "方向",
+          "type": "select",
+          "values": [
+            "借出",
+            "借入"
+          ]
+        },
+        {
+          "name": "who",
+          "label": "对方别名",
+          "type": "text",
+          "max": 80,
+          "optional": false
+        },
+        {
+          "name": "date",
+          "label": "预计归还日期",
+          "type": "date"
+        }
+      ],
+      "ownerApprovedAdd": null,
+      "defaultEnabled": false,
+      "distribution": {
+        "kind": "declarative",
+        "containsExecutable": false
+      },
+      "permissions": [
+        "own.records.readwrite"
+      ],
+      "optionalPermissions": [],
+      "privateCard": true,
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "agentCall": null
+    },
+    {
+      "id": "zhixu.warranty",
+      "manifestVersion": 1,
+      "version": "1.1.0",
+      "name": "保修台账",
+      "description": "记保修截止日期与凭证存放位置，优先显示临期物品。",
+      "keywords": "保修 凭证 维修 电器 质保 过保",
+      "group": "居家",
+      "fields": [
+        {
+          "name": "title",
+          "label": "物品",
+          "type": "text",
+          "max": 80,
+          "optional": false
+        },
+        {
+          "name": "date",
+          "label": "保修截止日",
+          "type": "date"
+        },
+        {
+          "name": "place",
+          "label": "凭证存放位置",
+          "type": "text",
+          "max": 180,
+          "optional": true
+        }
+      ],
+      "ownerApprovedAdd": null,
+      "defaultEnabled": false,
+      "distribution": {
+        "kind": "declarative",
+        "containsExecutable": false
+      },
+      "permissions": [
+        "own.records.readwrite"
+      ],
+      "optionalPermissions": [],
+      "privateCard": true,
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "agentCall": null
+    },
+    {
+      "id": "zhixu.worldtime",
+      "manifestVersion": 1,
+      "version": "1.1.0",
+      "name": "世界时钟",
+      "description": "按城市显示当地日期与时间，使用设备自带时区规则。",
+      "keywords": "时差 时区 世界钟 时间 海外 会议时间",
+      "group": "出行",
+      "fields": [
+        {
+          "name": "title",
+          "label": "显示名称",
+          "type": "text",
+          "max": 80,
+          "optional": false
+        },
+        {
+          "name": "city",
+          "label": "城市",
+          "type": "select",
+          "values": [
+            "北京",
+            "东京",
+            "新加坡",
+            "伦敦",
+            "纽约",
+            "旧金山",
+            "巴黎",
+            "悉尼",
+            "多伦多",
+            "柏林",
+            "迪拜",
+            "奥克兰",
+            "协调世界时"
+          ]
+        }
+      ],
+      "ownerApprovedAdd": null,
+      "defaultEnabled": false,
+      "distribution": {
+        "kind": "declarative",
+        "containsExecutable": false
+      },
+      "permissions": [
+        "own.records.readwrite"
+      ],
+      "optionalPermissions": [],
+      "privateCard": false,
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "agentCall": {
+        "action": "summary",
+        "approval": "explicit-owner-one-time",
+        "maxResults": 10,
+        "input": {}
+      }
+    },
+    {
+      "id": "zhixu.flash",
+      "manifestVersion": 1,
+      "version": "1.1.0",
+      "name": "复习卡",
+      "description": "问题和答案分开，按掌握情况安排下次复习。",
+      "keywords": "复习 闪卡 背词 单词 记忆卡 错题",
+      "group": "学习",
+      "fields": [
+        {
+          "name": "title",
+          "label": "问题",
+          "type": "text",
+          "max": 240,
+          "optional": false
+        },
+        {
+          "name": "answer",
+          "label": "答案",
+          "type": "textarea",
+          "max": 1500
+        }
+      ],
+      "ownerApprovedAdd": null,
+      "defaultEnabled": false,
+      "distribution": {
+        "kind": "declarative",
+        "containsExecutable": false
+      },
+      "permissions": [
+        "own.records.readwrite"
+      ],
+      "optionalPermissions": [],
+      "privateCard": false,
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "agentCall": {
+        "action": "summary",
+        "approval": "explicit-owner-one-time",
+        "maxResults": 10,
+        "input": {}
+      }
+    },
+    {
+      "id": "zhixu.content",
+      "manifestVersion": 1,
+      "version": "1.1.0",
+      "name": "选题排期",
+      "description": "从灵感到发布按时间看进度，只做计划，不会代发。",
+      "keywords": "选题 发布排期 创作 小红书运营 抖音运营 内容日历 灵感 自媒体",
+      "group": "创作",
+      "fields": [
+        {
+          "name": "title",
+          "label": "选题",
+          "type": "text",
+          "max": 80,
+          "optional": false
+        },
+        {
+          "name": "platform",
+          "label": "平台",
+          "type": "select",
+          "values": [
+            "抖音",
+            "小红书",
+            "微信公众号",
+            "哔哩哔哩",
+            "微博",
+            "微信视频号",
+            "快手",
+            "知乎",
+            "其他"
+          ]
+        },
+        {
+          "name": "start",
+          "label": "计划时间",
+          "type": "datetime-local"
+        },
+        {
+          "name": "status",
+          "label": "进度",
+          "type": "select",
+          "values": [
+            "灵感",
+            "写作中",
+            "待发布",
+            "已发布"
+          ]
+        },
+        {
+          "name": "note",
+          "label": "目标和素材",
+          "type": "textarea",
+          "max": 600,
+          "optional": true
+        }
+      ],
+      "ownerApprovedAdd": null,
+      "defaultEnabled": false,
+      "distribution": {
+        "kind": "declarative",
+        "containsExecutable": false
+      },
+      "permissions": [
+        "own.records.readwrite"
+      ],
+      "optionalPermissions": [],
+      "privateCard": true,
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "agentCall": null
+    },
+    {
+      "id": "zhixu.performance",
+      "manifestVersion": 1,
+      "version": "1.1.0",
+      "name": "作品复盘",
+      "description": "录入作品公开数据，按平台查看互动次数和每百次曝光对应互动。",
+      "keywords": "作品复盘 互动率 数据分析 运营报表 播放量 点赞 收藏",
+      "group": "创作",
+      "fields": [
+        {
+          "name": "title",
+          "label": "作品",
+          "type": "text",
+          "max": 80,
+          "optional": false
+        },
+        {
+          "name": "platform",
+          "label": "平台",
+          "type": "select",
+          "values": [
+            "抖音",
+            "小红书",
+            "微信公众号",
+            "哔哩哔哩",
+            "微博",
+            "微信视频号",
+            "快手",
+            "知乎",
+            "其他"
+          ]
+        },
+        {
+          "name": "views",
+          "label": "曝光或播放次数",
+          "type": "integer",
+          "min": 1,
+          "max": 1000000000,
+          "initial": 1
+        },
+        {
+          "name": "likes",
+          "label": "赞（未知请留空）",
+          "type": "integer",
+          "min": 0,
+          "max": 1000000000,
+          "initial": "",
+          "optional": true
+        },
+        {
+          "name": "replies",
+          "label": "评论（未知请留空）",
+          "type": "integer",
+          "min": 0,
+          "max": 1000000000,
+          "initial": "",
+          "optional": true
+        },
+        {
+          "name": "saves",
+          "label": "收藏（未知请留空）",
+          "type": "integer",
+          "min": 0,
+          "max": 1000000000,
+          "initial": "",
+          "optional": true
+        },
+        {
+          "name": "shares",
+          "label": "分享（未知请留空）",
+          "type": "integer",
+          "min": 0,
+          "max": 1000000000,
+          "initial": "",
+          "optional": true
+        }
+      ],
+      "ownerApprovedAdd": null,
+      "defaultEnabled": false,
+      "distribution": {
+        "kind": "declarative",
+        "containsExecutable": false
+      },
+      "permissions": [
+        "own.records.readwrite"
+      ],
+      "optionalPermissions": [],
+      "privateCard": true,
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "agentCall": null
+    },
+    {
+      "id": "zhixu.script",
+      "manifestVersion": 1,
+      "version": "1.1.0",
+      "name": "口播时长",
+      "description": "粘贴文稿，按语速与留白估算时长，逐段试算。",
+      "keywords": "文案 口播 脚本 时长 语速 字数 视频 配音",
+      "group": "创作",
+      "fields": [
+        {
+          "name": "title",
+          "label": "脚本名",
+          "type": "text",
+          "max": 80,
+          "optional": false
+        },
+        {
+          "name": "body",
+          "label": "文稿",
+          "type": "textarea",
+          "max": 8000
+        },
+        {
+          "name": "speed",
+          "label": "每分钟估算字数",
+          "type": "integer",
+          "min": 30,
+          "max": 800,
+          "initial": 240
+        },
+        {
+          "name": "pause",
+          "label": "额外留白（秒）",
+          "type": "integer",
+          "min": 0,
+          "max": 3600,
+          "initial": 0
+        }
+      ],
+      "ownerApprovedAdd": null,
+      "defaultEnabled": false,
+      "distribution": {
+        "kind": "declarative",
+        "containsExecutable": false
+      },
+      "permissions": [
+        "own.records.readwrite"
+      ],
+      "optionalPermissions": [],
+      "privateCard": true,
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "agentCall": null
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh-CN"><meta charset=utf-8>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'">
+<title>织序 · 插件工坊</title><link rel=stylesheet href="style.css"><link rel=stylesheet href="social.css">
+<header><b>织序　/　插件工坊</b><small>●　离线版　·　仅保存在此浏览器</small></header>
+<main>
+<section><h1>今天，装点什么？</h1><div id=spotlight></div><input type=search id=query placeholder="试试「帮我拉一个待办插件」" aria-label="找插件">
+<div id=tabs></div><div id=filters></div><div id=list></div></section>
+<aside><h2>我的卡片</h2><div id=layouts></div><div id=slots></div>
+<h2>独立服务</h2><p>文游剧场与叠时分别维护，未接入。公开链接可用社媒阅读启动器，粘贴正文可直接离线分析。</p>
+<details><summary>从文件检查数据包</summary><p>仅接受本版本核准的 JSON。确认后才安装。</p><input id=packageFile type=file accept=".json"></details>
+</aside></main>
+<dialog><button id=close>关闭 ×</button><div id=detail></div><p id=warn role=alert></p></dialog>
+<div id=status role=status></div>
+<script src="social.js"></script><script src="social-ui.js"></script><script src="daily.js"></script><script src="host.js"></script><script src="ui.js"></script></html>

@@ -1,0 +1,1 @@
+{"id":"zhixu.collect","manifestVersion":1,"version":"1.0.0","name":"收录草稿","description":"手动输入房间别名和节选，只留在此浏览器，不投递、不读聊天","keywords":"记忆 收录 保存片段 房间","ownerApprovedAdd":null,"defaultEnabled":false,"distribution":{"kind":"declarative","containsExecutable":false},"permissions":["own.records.readwrite"],"sizes":["S","M"],"agentCall":null}

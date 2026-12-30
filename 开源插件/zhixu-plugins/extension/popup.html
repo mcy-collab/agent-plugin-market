@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>织序 · 阅读</title>
+<link rel="stylesheet" href="popup.css">
+<header><b>织序　/　阅读与分析</b><small>仅本机</small></header>
+<div id="notice" role="status"></div>
+<div id="buttons"></div>
+<section id="result"></section>
+<details id="manual"><summary>粘贴我有权阅读的正文</summary>
+<select id="platform" aria-label="平台"></select>
+<textarea id="paste" rows="5" maxlength="30000" placeholder="仅分析你粘贴的文字，不会访问网页。"></textarea>
+<button id="analyze">分析这段文字</button><button id="reset">清空</button>
+<div id="local"></div></details>
+<details><summary>权限与范围</summary>
+<p>仅在点击扩展时读取当前已开启平台的公开作品文字。不会自动翻页、发送、保存原文，也不读取账号、评论或视频内容。仅保存各平台开关。</p>
+<div id="settings"></div></details>
+<script src="social.js"></script><script src="extract.js"></script><script src="popup.js"></script></html>

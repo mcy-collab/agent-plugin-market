@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "catalogId": "zhixu-personal-market",
+  "source": "github",
+  "plugins": [
+    {
+      "id": "zhixu.knowledge",
+      "name": "知识库",
+      "description": "用标题、标签和全文检索卡片，可保留手填来源。",
+      "version": "1.1.0",
+      "kind": "card-template",
+      "permissions": [],
+      "preview": "仅预览 · 安装须另行确认 用标题、标签和全文检索卡片，可保留手填来源。"
+    },
+    {
+      "id": "zhixu.shopping",
+      "name": "采购清单",
+      "description": "按数量和单价估算购物总额，勾选后显示剩余预算需求。",
+      "version": "1.1.0",
+      "kind": "card-template",
+      "permissions": [],
+      "preview": "仅预览 · 安装须另行确认 按数量和单价估算购物总额，勾选后显示剩余预算需求。"
+    },
+    {
+      "id": "zhixu.packing",
+      "name": "行李清单",
+      "description": "按行李类别打包，检查还缺什么。",
+      "version": "1.1.0",
+      "kind": "card-template",
+      "permissions": [],
+      "preview": "仅预览 · 安装须另行确认 按行李类别打包，检查还缺什么。"
+    },
+    {
+      "id": "zhixu.course",
+      "name": "每周课表",
+      "description": "按星期和上课时间排序，检查重叠课程。",
+      "version": "1.1.0",
+      "kind": "card-template",
+      "permissions": [],
+      "preview": "仅预览 · 安装须另行确认 按星期和上课时间排序，检查重叠课程。"
+    },
+    {
+      "id": "zhixu.grade",
+      "name": "成绩试算",
+      "description": "按各科得分、满分和权重计算百分制加权均分。",
+      "version": "1.1.0",
+      "kind": "card-template",
+      "permissions": [],
+      "preview": "仅预览 · 安装须另行确认 按各科得分、满分和权重计算百分制加权均分。"
+    },
+    {
+      "id": "zhixu.chores",
+      "name": "家务轮值",
+      "description": "按名单自动轮换下一位，完成后更新下一次日期。",
+      "version": "1.1.0",
+      "kind": "card-template",
+      "permissions": [],
+      "preview": "仅预览 · 安装须另行确认 按名单自动轮换下一位，完成后更新下一次日期。"
+    },
+    {
+      "id": "zhixu.borrow",
+      "name": "借还登记",
+      "description": "借出与借入分开记录，标出归还日期。",
+      "version": "1.1.0",
+      "kind": "card-template",
+      "permissions": [],
+      "preview": "仅预览 · 安装须另行确认 借出与借入分开记录，标出归还日期。"
+    },
+    {
+      "id": "zhixu.warranty",
+      "name": "保修台账",
+      "description": "记保修截止日期与凭证存放位置，优先显示临期物品。",
+      "version": "1.1.0",
+      "kind": "card-template",
+      "permissions": [],
+      "preview": "仅预览 · 安装须另行确认 记保修截止日期与凭证存放位置，优先显示临期物品。"
+    },
+    {
+      "id": "zhixu.worldtime",
+      "name": "世界时钟",
+      "description": "按城市显示当地日期与时间，使用设备自带时区规则。",
+      "version": "1.1.0",
+      "kind": "card-template",
+      "permissions": [],
+      "preview": "仅预览 · 安装须另行确认 按城市显示当地日期与时间，使用设备自带时区规则。"
+    },
+    {
+      "id": "zhixu.flash",
+      "name": "复习卡",
+      "description": "问题和答案分开，按掌握情况安排下次复习。",
+      "version": "1.1.0",
+      "kind": "card-template",
+      "permissions": [],
+      "preview": "仅预览 · 安装须另行确认 问题和答案分开，按掌握情况安排下次复习。"
+    },
+    {
+      "id": "zhixu.content",
+      "name": "选题排期",
+      "description": "从灵感到发布按时间看进度，只做计划，不会代发。",
+      "version": "1.1.0",
+      "kind": "card-template",
+      "permissions": [],
+      "preview": "仅预览 · 安装须另行确认 从灵感到发布按时间看进度，只做计划，不会代发。"
+    },
+    {
+      "id": "zhixu.performance",
+      "name": "作品复盘",
+      "description": "录入作品公开数据，按平台查看互动次数和每百次曝光对应互动。",
+      "version": "1.1.0",
+      "kind": "card-template",
+      "permissions": [],
+      "preview": "仅预览 · 安装须另行确认 录入作品公开数据，按平台查看互动次数和每百次曝光对应互动。"
+    },
+    {
+      "id": "zhixu.script",
+      "name": "口播时长",
+      "description": "粘贴文稿，按语速与留白估算时长，逐段试算。",
+      "version": "1.1.0",
+      "kind": "card-template",
+      "permissions": [],
+      "preview": "仅预览 · 安装须另行确认 粘贴文稿，按语速与留白估算时长，逐段试算。"
+    }
+  ]
+}

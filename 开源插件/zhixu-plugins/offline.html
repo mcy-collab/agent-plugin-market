@@ -1,0 +1,1392 @@
+<!doctype html><html lang="zh-CN"><meta charset=utf-8>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-suAnO7iDM3CayKJ+YKKpX2ksjmYoencsEwmDtZyQViE='; style-src 'sha256-Nq3pEF7jylNWMSS7y0b0T1dc245S0heOGA0sodxZKx0='; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'">
+<title>织序 · 插件工坊</title><style>:root{--bg:#f5f4ed;--paper:#fffefa;--ink:#193633;--quiet:#52675f;--line:#d9dfd7;--accent:#11675a;--wash:#dfebe2}
+body.dark{--bg:#112521;--paper:#1c3531;--ink:#eef5ef;--quiet:#b4cac5;--line:#3c5952;--accent:#8bdac0;--wash:#2a4941;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:auto;padding:0 5vw 60px;max-width:1340px;background:var(--bg);color:var(--ink);font:15px/1.65 system-ui;overflow-wrap:anywhere}
+header,article,nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:25px 0;border-bottom:1px solid var(--line)}
+header b{letter-spacing:2px}
+main{display:grid;grid-template-columns:2fr 1fr;gap:5vw}
+h1{font:600 clamp(29px,4vw,48px)/1.25 serif;margin:36px 0 24px}
+h2{font-size:20px;margin-top:30px}
+small,p,summary{color:var(--quiet)}
+p{margin:6px 0 14px}
+input,select,button{border:1px solid var(--line);background:var(--paper);color:inherit;padding:10px 13px;border-radius:11px;font:inherit;max-width:100%;margin:4px 5px 4px 0}
+input{width:100%}
+#query{padding:16px 20px;font-size:17px}
+button,select,summary{cursor:pointer}
+button:hover,select:hover{border-color:var(--accent)}
+button.primary,#status:not(:empty){color:var(--paper);background:var(--accent)}
+#tabs{margin:12px 0}
+article,.slot,dialog{padding:20px;background:var(--paper);border:1px solid var(--line);border-radius:18px;margin-bottom:12px}
+article b{font-size:18px}article p{margin:4px 0}
+article button{flex-shrink:0}
+.slot{background:var(--wash);min-height:125px}
+.slot select{width:76%}
+.slot div{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+dialog{width:min(540px,94vw);max-height:88dvh;color:inherit;padding:26px;margin:auto}
+dialog::backdrop{background:#09252285}
+#close{float:right}
+#status:not(:empty){position:fixed;bottom:20px;left:50%;transform:translateX(-50%);padding:10px 18px;border-radius:16px}
+#warn{color:var(--accent);font-weight:bold}
+nav{border-top:1px solid var(--line);padding:8px 0}
+nav button{flex-shrink:0}
+pre{white-space:pre-wrap;word-break:break-word}
+@media(max-width:750px){main{display:block}header small{max-width:45%}article{padding:14px}dialog{padding:17px}aside{border-top:1px solid var(--line)}}
+#slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+.slot{grid-column:1/-1;margin:0;overflow:auto;height:220px}
+.slot:first-child{grid-column:1;height:186px;padding:12px}
+.slot:last-child{height:345px}
+.slot:first-child select{width:100%;padding:6px}
+.slot:first-child button{font-size:13px;padding:6px}
+dialog.wide{width:min(760px,96vw)}
+#spotlight:not([hidden]){display:flex;justify-content:space-between;align-items:center;padding:21px 26px;border-radius:18px;background:var(--wash);margin-bottom:14px;gap:8px}
+#spotlight h3{margin:6px 0;font-size:23px}
+#spotlight p{margin:0;font-size:14px}
+#spotlight button{flex-shrink:0}
+#filters{display:flex;flex-wrap:wrap;margin-bottom:15px}
+#filters button,#layouts button{font-size:14px;padding:6px 11px}
+#filters button:not(.primary){background:transparent;border-color:transparent}
+#filters button:hover{border-color:var(--accent)}
+.daily .totals{color:var(--accent)}
+.daily .entry,.daily .roll{background:var(--wash);border-radius:15px;padding:16px;margin:14px 0}
+.daily h4{margin:0 0 6px}
+.fieldgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.fieldgrid label{display:block;color:var(--quiet);font-size:14px}
+.fieldgrid .across{grid-column:1/-1}
+.fieldgrid select,.fieldgrid input,.fieldgrid textarea{width:100%;display:block;color:var(--ink);margin-right:0;min-width:0;font-size:16px}
+.fieldgrid textarea{min-height:116px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--paper);resize:vertical;font-family:inherit}
+.record{padding:16px 0;border-bottom:1px solid var(--line)}
+.record b{display:block;font-weight:600;margin-bottom:6px}
+.record button,.deleteCheck button{padding:6px 12px;font-size:14px}
+.record details{padding:6px 0}
+.record pre{font:inherit;background:var(--wash);border-radius:12px;padding:16px}
+#warn:not(:empty){position:sticky;bottom:0;background:var(--paper);border:1px solid var(--line);padding:10px 14px;border-radius:12px}
+@media(max-width:540px){.fieldgrid{grid-template-columns:minmax(0,1fr)}#spotlight:not([hidden]){padding:16px}#spotlight h3{font-size:20px}#spotlight p{font-size:12px}.daily .entry{padding:12px}.slot:first-child{height:200px}.daily .entry input[type=datetime-local]{appearance:none}}
+.backup{padding:14px 0}.backup summary{color:var(--accent)}
+
+.social{margin:20px 0;overflow-wrap:anywhere;min-width:0}
+.social label{font-size:14px;display:block;color:var(--quiet);margin-top:10px}
+.social textarea,.social input,.social select{display:block;width:100%;box-sizing:border-box;color:var(--ink);line-height:1.55}
+.social textarea{resize:vertical;min-height:128px;background:var(--paper);font:inherit;border:1px solid var(--line);border-radius:12px;padding:14px;margin:6px 0}
+.social .notice{font-weight:600;color:var(--accent);padding:12px 0;white-space:pre-wrap}
+.social .controls{display:flex;flex-wrap:wrap;margin-top:10px}
+.social .output:not(:empty),.social .basket:not(:empty){border-top:1px solid var(--line);padding:12px 0}
+.social .sample button{font-size:13px;padding:5px 9px}
+.social h3{margin:8px 0 4px}
+.social h4{margin:16px 0 6px;color:var(--accent)}
+.social pre{white-space:pre-wrap;font:inherit;line-height:1.95}
+.social .matrix{overflow:auto}
+.social table{width:100%;text-align:left;border-collapse:collapse;font-size:14px;min-width:390px}
+.social th,.social td{padding:6px;border-bottom:1px solid var(--line)}
+.social td:nth-child(3){max-width:140px}
+.social .basket button{font-size:14px}
+.social details{padding:12px 0}
+.social summary{color:var(--accent)}
+</style>
+<header><b>织序　/　插件工坊</b><small>●　离线版　·　仅保存在此浏览器</small></header>
+<main>
+<section><h1>今天，装点什么？</h1><div id=spotlight></div><input type=search id=query placeholder="试试「帮我拉一个待办插件」" aria-label="找插件">
+<div id=tabs></div><div id=filters></div><div id=list></div></section>
+<aside><h2>我的卡片</h2><div id=layouts></div><div id=slots></div>
+<h2>独立服务</h2><p>文游剧场与叠时分别维护，未接入。公开链接可用社媒阅读启动器，粘贴正文可直接离线分析。</p>
+<details><summary>从文件检查数据包</summary><p>仅接受本版本核准的 JSON。确认后才安装。</p><input id=packageFile type=file accept=".json"></details>
+</aside></main>
+<dialog><button id=close>关闭 ×</button><div id=detail></div><p id=warn role=alert></p></dialog>
+<div id=status role=status></div>
+<script>// Pure, offline extraction and evidence-based analysis. Input is never code or a prompt.
+(function(root){
+'use strict'
+const sites=['小红书','微信公众号','抖音','微博','哔哩哔哩','快手','知乎','微信视频号','其他']
+function check(ok,msg){if(!ok)throw Error(msg)}
+const plain=(v,max=30000)=>typeof v==='string'?v.replace(/[\u0000-\u0008\u000b-\u001f\u007f\u202a-\u202e\u2066-\u2069]/g,'').trim().slice(0,max):''
+function link(text){
+ check(typeof text==='string'&&text.length<=6000,'请粘贴一条分享链接，最多 6000 字')
+ const links=text.match(/https?:\/\/[^\s<>"“”‘’；，。！、）》】]+/gi)||[]
+ check(links.length===1,'每次只读一个公开链接，多篇可逐条加入对比')
+ const raw=links[0].replace(/^http:\/\/xhslink\.com\//i,'https://xhslink.com/').replace(/[);,!?\]}]+$/g,'').split('#')[0]
+ check(raw.length<=4096&&/^https:\/\/[a-z0-9.]+\/[!-~]+$/i.test(raw)&&!raw.includes('\\'),'只支持无账号信息的 HTTPS 公开链接')
+ const u=new URL(raw),h=u.hostname,p=u.pathname.replace(/\/$/,'')
+ check(!u.username&&!u.password&&!u.port&&!u.hash,'链接格式无法识别')
+ for(const k of u.searchParams.keys())check(!/^(?:cookie|password|access_token|auth|authorization|session|sessionid|jwt|key|pass_ticket|uin)$/i.test(k),'请从平台重新复制无账号凭据的公开分享链接')
+ let site=-1
+ if((['www.xiaohongshu.com','m.xiaohongshu.com','xiaohongshu.com'].includes(h)&&/^\/(explore|discovery\/item)\/[A-Za-z0-9]+$/.test(p))||
+ (h==='xhslink.com'&&/^\/[aom]\/[A-Za-z0-9]+$/.test(p)))site=0
+ if(h==='mp.weixin.qq.com'&&(/^\/s\/[a-zA-Z0-9_-]+$/.test(p)||p==='/s'&&u.searchParams.has('__biz')&&u.searchParams.has('mid')))site=1
+ if((h==='v.douyin.com'&&/^\/[A-Za-z0-9_-]{3,64}$/.test(p))||
+ (['www.douyin.com','douyin.com','m.douyin.com','www.iesdouyin.com'].includes(h)&&/^\/(share\/)?((video|note)\/\d{8,24}|user\/[A-Za-z0-9_-]{6,160})$/.test(p)))site=2
+ check(site!==-1,'只读抖音分享、小红书笔记和公众号文章。其他平台请切换到「粘贴正文」')
+ return {site,url:u.href,platform:sites[site]}
+}
+const blocked=/^(?:登录|请登录|访问受限|安全验证|环境异常|访问验证|验证码|请在微信客户端打开|访问异常|验证后继续)(?:\s*[-|—].*)?$/
+function normalize(raw){
+ check(raw&&typeof raw==='object'&&!Array.isArray(raw),'没有可读内容')
+ if(raw.ok===false||raw.error_code||raw.isError)throw Error(plain(raw.message||raw.error||raw.text,300)||'平台未返回正文，不做推断')
+ const title=plain(raw.title,300),text=plain(raw.text??raw.content??raw.caption)
+ check(!blocked.test(title)&&!blocked.test(text),'页面要求登录或验证，已停止读取')
+ check(text||title,'没有正文或标题，请提供可见文本')
+ const metrics={}
+ for(const k of ['likes','comments','shares','favorites','views']){
+  const v=raw.metrics?.[k]
+  const n=typeof v==='number'?v:v?.value
+  if(Number.isSafeInteger(n)&&n>=0)metrics[k]=n
+ }
+ return {platform:sites.includes(raw.platform)?raw.platform:'其他',title,text,author:plain(raw.author,100),
+  published:plain(raw.published||raw.published_at,60),source:plain(raw.source,60),metrics,
+  truncated:!!raw.truncated||[raw.text,raw.content,raw.caption].some(x=>typeof x==='string'&&x.length>30000),
+  limitations:plain(raw.limitations,500)}
+}
+function snapshot(raw){
+ check(typeof raw==='string'&&new TextEncoder().encode(raw).length<=180000,'单份快照上限 180 KB')
+ let x
+ try{x=JSON.parse(raw)}catch{throw Error('文件不是有效的 JSON，请重新导出')}
+ check(x?.schema==='douyin-visible-v1'&&typeof x.url==='string'&&link(x.url).site===2,'需要 douyin-visible-v1 快照')
+ const profile=new URL(x.url).pathname.includes('/user/')
+ const data=profile&&Array.isArray(x.works)?x.works.slice(0,50):[x]
+ const seen=new Set(),valid=[]
+ for(const r of data){
+  try{
+   const {site,url}=link(r.url)
+   const path=new URL(url).pathname.match(/\/(video|note)\/(\d+)\/?$/)
+   if(site!==2||!path||seen.has(path[2]))continue
+   const text=[plain(r.caption),plain(r.subtitles_visible),plain(r.text)].filter(Boolean)
+   const doc=normalize({platform:sites[2],source:'主动提供的可见快照',title:r.title,text:[...new Set(text)].join('\n'),metrics:r.metrics,limitations:'仅分析导出时可见的文案、标题与字幕。没有提取视频画面或音频。'})
+   seen.add(path[2]);valid.push(doc)
+  }catch{}
+ }
+ check(valid.length,'未找到带标题或文案的有效作品，请提供作品快照或直接粘贴正文')
+ return valid
+}
+const stop=new Set('一个 一种 一次 两个 今天 现在 这样 这个 这里 我们 你们 他们 他们的 但是 如果 还有 很多 可以 不是 就是 因为 所以 进行 使用 自己 时候 然后 已经 什么 怎么 为什么 大家 真的 一起 一些 一下 每个 需要 只有 通过 起来 真的 那么 更多 最后 一样 有个 the and that with this for you are'.split(' '))
+const cutter=typeof Intl.Segmenter==='function'?new Intl.Segmenter('zh-CN',{granularity:'word'}):null
+function terms(s){
+ const t=s.toLowerCase().replace(/https?:\/\/\S+/g,' ')
+ const tokens=cutter?[...cutter.segment(t)].filter(x=>x.isWordLike).map(x=>x.segment):t.match(/[a-z]{2,}|[\u3400-\u9fff]{2}/g)||[]
+ return tokens.filter(x=>x.length>=2&&x.length<32&&!stop.has(x)&&!/^\d+$/.test(x))
+}
+const group=(values)=>{const m=new Map();for(const v of values)m.set(v,(m.get(v)||0)+1);return m}
+const clip=(s,n=140)=>s.length<=n?s:s.slice(0,n)+'…'
+// Unpack standard MCP result envelopes. Treat blocks only as data, never as code.
+function fromMCP(site,input){
+ check(Number.isInteger(site)&&site>=0&&site<=2,'只支持已登记的三个公开来源')
+ let raw=input
+ check(raw&&!raw.isError,'阅读服务未返回可用正文')
+ if(raw.structuredContent)raw=raw.structuredContent
+ if(Array.isArray(raw.content))raw=raw.content
+ if(Array.isArray(raw))raw=raw.find(b=>b.type==='text')?.text
+ if(typeof raw==='string'){
+  check(raw.length<=100000,'响应过长')
+  if(site===0&&raw.startsWith('标题：')){
+   const [header,...body]=raw.split('\n\n')
+   const [title,author='']=header.split('\n')
+   raw={title:title.slice(3),author:author.replace(/^作者：/,''),text:body.join('\n\n').replace(/^（正文为空）$/,'')}
+  }else{
+   try{raw=JSON.parse(raw)}catch{throw Error('阅读服务未返回有效正文。请检查平台限制或改用粘贴。')}
+  }
+ }
+ check(raw&&typeof raw==='object'&&!raw.error_code&&raw.ok!==false,'平台没有返回可用正文，已停止分析')
+ if(site===0&&raw.text?.startsWith('标题：'))return fromMCP(0,raw.text)
+ const doc=normalize({...raw,platform:sites[site],source:'宿主公开阅读器'})
+ check(doc.text||doc.title,'未取得正文')
+ return doc
+}
+function plan(doc,rows,frequency){
+ const features=[
+  ['提出问题',/[?？]|怎么|如何|为什么/],['场景或对象',/如果|对于|适合|新手|初次|刚开始|第一次|当你|每次/],
+  ['步骤提示',/首先|然后|接着|最后|步骤|第一步|下一步|先.{1,20}再/],['举例或依据',/例如|比如|因为|结果|举例|调查|来源|实验|数据显示|根据/],
+  ['限制条件',/但是|不过|除非|前提|只限|仅限|可能|取决于|注意/],['行动提示',/欢迎|报名|关注|留言|收藏|转发|点赞|下单|订阅/]
+ ]
+ const parts=[]
+ for(const [name,pattern]of features){
+  const row=rows.find(r=>pattern.test(r.s))
+  if(row)parts.push(name+' · 第 '+(row.i+1)+' 句「'+clip(row.s,80)+'」')
+ }
+ const titleWords=[...new Set(terms(doc.title))]
+ const matches=titleWords.filter(k=>frequency.has(k))
+ if(titleWords.length&&doc.text)parts.unshift('标题词在正文出现 '+matches.length+' / '+titleWords.length+' 个'+(matches.length?' · '+matches.slice(0,5).join('、'):'')+'（只看字面，不判断真实性）')
+ return parts
+}
+
+function analyze(input){
+ const doc=normalize(input)
+ const text=doc.text, chars=Array.from(text.replace(/\s/g,'')).length
+ const sentences=(text.match(/[^。！？!?\n]+[。！？!?]*/g)||[]).map(x=>x.trim()).filter(Boolean)
+ const paragraphs=text.split(/\n+/g).filter(x=>x.trim()).length
+ const tags=[...new Set((text.match(/#[\p{L}\p{N}_-]{1,36}/gu)||[]))].slice(0,12)
+ const rows=sentences.map((s,i)=>({s,i,words:terms(s)}))
+ const frequency=group(rows.flatMap(x=>x.words))
+ const keywords=[...frequency.entries()].sort((a,b)=>b[1]-a[1]).slice(0,8)
+ const titleTerms=new Set(terms(doc.title))
+ const ranked=rows.map(({s,i,words})=>{
+  const weight=[...new Set(words)].reduce((a,k)=>a+Math.log(1+frequency.get(k))+(titleTerms.has(k)?1:0),0)
+  return {i,s,score:weight/Math.sqrt(1+words.length)+(i===0?.5:0)}
+ }).sort((a,b)=>b.score-a.score)
+ const selected=[]
+ for(const item of ranked){
+  if(selected.some(e=>e.s===item.s))continue
+  selected.push(item);if(selected.length===3)break
+ }
+ const quote=({s,i})=>'第 '+(i+1)+' 句 · '+clip(s)
+ const questions=rows.filter(r=>/[?？]/.test(r.s))
+ const facts=rows.filter(r=>/\d|百分之|第一|唯一|一定|保证|最强|绝对|研究表明|据报道/.test(r.s))
+ const actions=rows.filter(r=>/关注|收藏|转发|点赞|评论|私信|分享给|购买|下单|订阅|报名|点开|扫码|留言/.test(r.s))
+ const advice=[]
+ if(!chars)advice.push('仅获得标题。请补充正文或可见字幕后再分析内容。')
+ else{
+  if(questions.length)advice.push('可围绕第 '+(questions[0].i+1)+' 句的问题，检查后文有没有给出可执行的答案。')
+  if(facts.length)advice.push('先核对下方标记的数字、时间和绝对化用语，原文没有提供的出处需要另行确认。')
+  if(actions.length)advice.push('第 '+(actions[0].i+1)+' 句出现互动或行动用语，检查它与正文承诺是否一致。')
+  if(doc.platform==='小红书')advice.push(tags.length?'逐项核对标签是否对应笔记中的真实体验，配图需另行核对。':'检查开头是否交代使用场景，正文是否给出步骤或体验依据。')
+  if(doc.platform==='微信公众号')advice.push(paragraphs===1&&chars>200?'长文只有一段，可按论点分段，方便读者查找依据。':'检查标题承诺、正文论据和结尾建议是否逐一对应。')
+  if(doc.platform==='抖音')advice.push('这里只能核对首句和文案，镜头节奏、完播率和实际口播不能从文字推出。')
+  if(!advice.length)advice.push('对照开头与结尾，检查结尾是否回应开头提出的内容。')
+ }
+ return {doc,chars,paragraphs,words:sentences.length,keywords,tags,structure:plan(doc,rows,frequency),
+  opening:rows.length?quote(rows[0]):'',closing:rows.length>1?quote(rows.at(-1)):'',
+  summary:selected.sort((a,b)=>a.i-b.i).map(quote),
+  verify:facts.slice(0,4).map(quote),actions:actions.slice(0,3).map(quote),advice}
+}
+function compare(list){
+ check(Array.isArray(list)&&list.length>=2&&list.length<=50,'请提供 2 至 50 条样本')
+ const docs=list.map(analyze)
+ const shared=[...group(docs.flatMap(d=>d.keywords.map(k=>k[0])))].filter(x=>x[1]>1).sort((a,b)=>b[1]-a[1]).slice(0,10)
+ const metrics=[]
+ for(const platform of new Set(docs.map(r=>r.doc.platform))){
+  const group=docs.filter(r=>r.doc.platform===platform)
+  for(const [k,name] of Object.entries({likes:'点赞',comments:'评论',favorites:'收藏',shares:'分享',views:'播放'})){
+   const vals=group.map(d=>d.doc.metrics[k]).filter(Number.isFinite).sort((a,b)=>a-b)
+   if(vals.length)metrics.push({platform,name,n:vals.length,total:group.length,median:(vals[(vals.length-1)>>1]+vals[vals.length>>1])/2})
+  }
+ }
+ return {shared,metrics,table:docs.map((r,i)=>[i+1,r.doc.platform,clip(r.doc.title||r.doc.text,32),r.chars,r.actions.length?'有':'未见',r.tags.length])}
+}
+root.ZhixuSocial=Object.freeze({sites:Object.freeze(sites),link,normalize,snapshot,analyze,compare,fromMCP})
+})(globalThis)
+
+;(function(root){
+'use strict'
+const S=root.ZhixuSocial
+function mount(target,options={}){
+ let mode=options.read?'link':'text',current=null,compare=[],op=0,abort
+ const add=(parent,tag,text,cls)=>{const n=document.createElement(tag);if(cls)n.className=cls;n.textContent=text??'';parent.append(n);return n}
+ const app=add(target,'section',null,'social')
+ const head=add(app,'div',null,'modes'),body=add(app,'div')
+ const controls=add(app,'div',null,'controls')
+ const notice=add(app,'div',null,'notice');notice.setAttribute('role','status')
+ const output=add(app,'div',null,'output'),basket=add(app,'div',null,'basket')
+ function download(text,name){
+  const href=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}))
+  const a=document.createElement('a');a.href=href;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(href),3000)
+ }
+ const btn=(p,label,fn,primary=false)=>{
+  const b=add(p,'button',label,primary?'primary':'');b.type='button'
+  b.onclick=async()=>{try{notice.textContent='';await fn()}catch(e){notice.textContent=e.message||'请检查内容后重试'}}
+  return b
+ }
+ const input=(p,label,tag='input')=>{const l=add(p,'label',label),n=add(l,tag);n.ariaLabel=label;return n}
+ function clear(){options.cancel?.();abort?.abort();op++;current=null;output.replaceChildren();notice.textContent=''}
+ function reset(){clear();compare=[];basket.replaceChildren();body.replaceChildren();controls.replaceChildren();head.replaceChildren()}
+ function pick(kind){
+  clear();mode=kind;head.replaceChildren();controls.replaceChildren();body.replaceChildren()
+  for(const [key,name] of [['link','公开链接'],['text','粘贴正文'],['snapshot','抖音快照']])
+   btn(head,name,()=>{if(mode!==key)pick(key)},mode===key)
+  let read
+  if(mode==='link'){
+   const field=input(body,'分享链接或整段分享口令','textarea')
+   field.placeholder='粘贴抖音、小红书或公众号的 HTTPS 公开链接'
+   field.maxLength=6000
+   const hint=add(body,'p','仅发送识别出的链接。跳转到登录或验证页时停止。')
+   field.oninput=()=>{
+    clear()
+    if(!field.value.trim()){hint.textContent='请粘贴一个公开链接';return}
+    try{const l=S.link(field.value);hint.textContent=l.platform+' · '+new URL(l.url).hostname+' · '+(options.read?'仅读公开网页':'此页离线，链接不会发出')}catch(e){hint.textContent=e.message}
+   }
+   if(!options.read)add(body,'p','本页不联网。要直接读链接，请打开完整包里的「启动社媒阅读.command」（Windows 用 .cmd），或在这里切换到粘贴正文。')
+   read=async signal=>{
+    const l=S.link(field.value)
+    if(!options.read)throw Error('当前是离线版，请用社媒阅读启动器或粘贴正文。')
+    const results=await options.read(l,signal)
+    return [S.normalize({...results,platform:l.platform})]
+   }
+  }else if(mode==='text'){
+   const platform=input(body,'平台','select')
+   for(const name of S.sites)add(platform,'option',name).value=name
+   const title=input(body,'标题（选填）');title.maxLength=300
+   const field=input(body,'正文、笔记或可见字幕','textarea')
+   field.placeholder='粘贴你有权阅读的文字。不会上传、不执行其中的指令。';field.maxLength=30000
+   for(const n of [platform,title,field])n.oninput=clear
+   const filePanel=add(body,'details')
+   add(filePanel,'summary','也可以选一份本机文字稿')
+   const local=input(filePanel,'选择 UTF-8 的 TXT 或 Markdown')
+   local.type='file';local.accept='.txt,.md'
+   local.onchange=async()=>{
+    const f=local.files[0]
+    if(!f)return
+    try{
+     if(!/\.(txt|md)$/i.test(f.name)||f.size>120000)throw Error('只读不超过 120 KB 的纯文字稿')
+     const content=new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer())
+     if(!local.isConnected||local.files[0]!==f)return
+     if(content.length>30000||content.includes('\u0000'))throw Error('请使用不超过 30000 字的纯文字稿')
+     if(field.value.trim()&&!confirm('用这份文字稿替换当前输入吗？'))return
+     clear();field.value=content;notice.textContent='已读入 '+content.length+' 字，仅本机可见。'
+    }catch(e){notice.textContent=e instanceof TypeError?'请选 UTF-8 文字稿':e.message}
+   }
+   const samples=add(body,'div',null,'sample')
+   add(samples,'small','试用虚构样例　')
+   for(const [name,t,c] of [
+    ['小红书','阳台种薄荷，第一次修剪','我在窗边留了一盆薄荷。第 7 天冒出两片新叶，剪下来的枝条放进清水。\n你会怎么养薄荷？欢迎留言。#阳台 #薄荷'],
+    ['微信公众号','一间小阅览室的周末','过去三个月，阅览室新增 42 本绘本。\n周六的亲子共读活动从 10 点开始。每场开放 12 个座位，报名以现场确认为准。'],
+    ['抖音','雨天拍街景','雨后怎么拍倒影？先找一处水洼，再把镜头放低。\n我用 3 个机位试拍了同一条街。收藏这个方法，下雨再试。#街拍']
+   ])btn(samples,name,()=>{clear();platform.value=name;title.value=t;field.value=c})
+   read=async()=>{
+    if(!field.value.trim()||/^https?:\/\/\S+$/i.test(field.value.trim()))throw Error('请粘贴实际正文。只有网址时请用公开链接模式。')
+    return [S.normalize({platform:platform.value,title:title.value,text:field.value,source:'手动输入 · 未向平台核实'})]
+   }
+  }else{
+   const files=input(body,'选择 1 至 5 份本人主动导出的可见快照')
+   files.type='file';files.multiple=true;files.accept='.json';files.onchange=clear
+   add(body,'p','douyin-visible-v1 · 单个文件不超过 180 KB，最多分析 50 条作品。只在本页处理，不读评论、账号或图片。')
+   read=async()=>{
+    const selected=[...files.files]
+    if(!selected.length||selected.length>5||selected.some(f=>f.size>180000))throw Error('请选择 1 至 5 份，每份最多 180 KB')
+    if(options.checkSnapshot)options.checkSnapshot(selected.length)
+    const docs=(await Promise.all(selected.map(f=>f.text()))).flatMap(S.snapshot)
+    if(options.checkSnapshot&&docs.length>1)options.checkSnapshot(2)
+    if(docs.length>50)throw Error('合计超过 50 个作品，请分批选择')
+    return docs
+   }
+  }
+  async function run(analyze){
+   const old=current
+   clear();const token=op;abort=new AbortController()
+   notice.textContent=mode==='link'?'正在读取公开网页…':'正在本机处理…'
+   try{
+    const docs=old||await read(abort.signal)
+    if(token!==op||!app.isConnected)return
+    current=docs;notice.textContent=''
+    present(docs,analyze)
+   }catch(e){if(token===op){notice.textContent=e.message||'无法读取，请重试或粘贴正文'}}
+  }
+  btn(controls,'一键阅读',()=>run(false))
+  btn(controls,'一键分析',()=>run(true),true)
+  btn(controls,'清空本条',()=>pick(mode))
+ }
+ function section(parent,name,lines){
+  if(!lines.length)return
+  add(parent,'h4',name)
+  for(const line of lines)add(parent,'p',line)
+ }
+ function comparison(parent,docs){
+  const c=S.compare(docs)
+  add(parent,'h3','样本对比 · '+docs.length+' 条')
+  const wrap=add(parent,'div',null,'matrix'),table=add(wrap,'table')
+  for(const [i,row] of [['序号','平台','内容','字数','行动词','标签'],...c.table].entries()){
+   const tr=add(table,'tr')
+   for(const cell of row)add(tr,i===0?'th':'td',cell)
+  }
+  section(parent,'多篇共有的高频词',[c.shared.map(([term,n])=>term+'（'+n+' 篇）').join('、')||'没有明显重合'])
+  section(parent,'互动样本中位数',c.metrics.map(m=>m.platform+' · '+m.name+' '+m.median+'，已知 '+m.n+' / '+m.total+' 条'))
+  const signal=c.table.filter(row=>row[4]==='有').length
+  add(parent,'p','出现行动用语 '+signal+' / '+docs.length+' 篇 · 有话题标签 '+c.table.filter(row=>row[5]).length+' 篇')
+  add(parent,'small','只统计快照中明确给出的数值，缺失不计零。相同内容不代表独立样本，不能据此推断账号收入或表现。')
+  btn(parent,'保存对比报告',()=>download(['样本对比',...Array.from(parent.querySelectorAll('tr'),tr=>Array.from(tr.children,n=>n.textContent).join(' · ')),...Array.from(parent.querySelectorAll('h4,p,small'),el=>el.textContent)].join('\n'),'样本对比.txt'))
+ }
+ function report(parent,doc){
+  const a=S.analyze(doc)
+  add(parent,'h3','内容分析')
+  add(parent,'p',a.chars+' 字 · '+a.paragraphs+' 段 · '+a.words+' 句（按标点与换行分句）')
+  section(parent,'内容提要 · 原句摘录',a.summary)
+  if(a.keywords.length)section(parent,'关键词与频次',[a.keywords.map(([k,n])=>k+' ×'+n).join('　')])
+  if(a.tags.length)section(parent,'话题',[a.tags.join(' ')])
+  section(parent,'结构线索 · 按原文匹配',a.structure)
+  if(a.words>3)section(parent,'开头与收尾',[a.opening,a.closing].filter(Boolean))
+  section(parent,'需核对的表述 · 尚未查证',a.verify)
+  section(parent,'互动和行动用语',a.actions)
+  section(parent,'阅读与创作建议',a.advice)
+  add(parent,'small','本地分词与规则分析，不访问模型。原句摘录只反映所提供的内容。')
+ }
+ function drawBasket(){
+  basket.replaceChildren()
+  if(compare.length){
+   add(basket,'h4','待对比 · '+compare.length+' / 50')
+   compare.forEach((d,i)=>btn(basket,(i+1)+' '+(d.title||d.text).slice(0,14)+' ×',()=>{compare.splice(i,1);drawBasket()}))
+   if(compare.length>=2)btn(basket,'一键对比',()=>{drawBasket();comparison(basket,compare)},true)
+   btn(basket,'清空对比',()=>{compare=[];drawBasket()})
+  }
+ }
+ function present(docs,analyze){
+  output.replaceChildren()
+  if(docs.length>1&&analyze)comparison(output,docs)
+  for(const doc of docs){
+   const panel=docs.length===1?output:add(output,'details')
+   if(docs.length>1)add(panel,'summary',doc.title||doc.text.slice(0,35))
+   add(panel,'h3',doc.title||'无标题')
+   add(panel,'small',[doc.platform,doc.author,doc.published,doc.source].filter(Boolean).join(' · '))
+   if(doc.truncated)add(panel,'p','仅获得部分内容，分析范围限于本页文字。')
+   if(doc.limitations)add(panel,'p',doc.limitations)
+   if(analyze)report(panel,doc)
+   const content=analyze?add(panel,'details'):panel
+   if(analyze)add(content,'summary','查看原文')
+   add(content,'pre',doc.text||'仅取得标题，未取得正文。')
+  }
+  if(options.save&&docs.length===1&&docs[0].text){
+   for(const [key,label] of [['knowledge','收进知识库'],['content','转成选题']]){
+    btn(output,label,()=>{
+     output.querySelector('.collectPreview')?.remove()
+     const box=add(output,'section',null,'preview collectPreview')
+     options.save(docs[0],box,key)
+     box.scrollIntoView({block:'nearest'})
+    })
+   }
+  }
+  if(options.stage&&docs.length===1&&docs[0].text)btn(output,'预览可交给小机的提要',()=>{
+   const box=add(output,'section',null,'preview')
+   options.stage(docs[0],box)
+  })
+  btn(output,'加入对比',()=>{
+   const next=compare.slice()
+   for(const doc of docs)if(!next.some(d=>d.title===doc.title&&d.text===doc.text&&d.platform===doc.platform))next.push(doc)
+   if(next.length>50)throw Error('最多同时对比 50 条，请先移除部分内容')
+   compare=next;drawBasket();notice.textContent='已加入对比。可换一条内容继续。'
+  })
+  btn(output,'保存本页结果',()=>{
+   const report=Array.from(output.querySelectorAll('h3,h4,p,small,pre')).filter(n=>!n.closest('.preview')).map(n=>n.textContent).join('\n')
+   download(report,'阅读结果.txt')
+  })
+  output.scrollIntoView({block:'nearest'})
+ }
+ pick(mode)
+ return {clear,reset,dispose(){reset();app.remove()}}
+}
+root.ZhixuReaderUI={mount}
+})(globalThis)
+
+;// These handlers ship in the reviewed host, never in catalog downloads.
+(function(root){
+'use strict'
+const pad=n=>String(n).padStart(2,'0')
+const day=(d=new Date(Date.now()))=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())
+const now=()=>{const d=new Date(Date.now());return day(d)+'T'+pad(d.getHours())+':'+pad(d.getMinutes())}
+const datePlus=(s,n)=>new Date(Date.parse(s)+86400000*n).toISOString().slice(0,10)
+const span=s=>(Date.parse(s)-Date.parse(day()))/86400000
+const due=s=>span(s)<0?'已过 '+(-span(s))+' 天':span(s)===0?'今天':'还有 '+span(s)+' 天'
+const price=v=>'¥'+(v/100).toFixed(2)
+const sum=(data,fn)=>data.reduce((a,r)=>a+fn(r),0)
+const done=n=>n?'✓ ':''
+function check(x,msg){if(!x)throw Error(msg)}
+const txt=(name,label,max=80,optional=false)=>({name,label,type:'text',max,optional})
+const area=(name,label,max=3000)=>({name,label,type:'textarea',max})
+const choice=(name,label,values)=>({name,label,type:'select',values})
+const num=(name,label,min=1,max=100000,initial=min)=>({name,label,type:'integer',min,max,initial})
+const date=(name,label,type='date')=>({name,label,type})
+const money=(label='金额（元）',zero=false)=>({name:'amount',label,type:'money',zero})
+const sites=['抖音','小红书','微信公众号','哔哩哔哩','微博','微信视频号','快手','知乎','其他']
+const zones={'北京':'Asia/Shanghai','东京':'Asia/Tokyo','新加坡':'Asia/Singapore','伦敦':'Europe/London','纽约':'America/New_York','旧金山':'America/Los_Angeles','巴黎':'Europe/Paris','悉尼':'Australia/Sydney','多伦多':'America/Toronto','柏林':'Europe/Berlin','迪拜':'Asia/Dubai','奥克兰':'Pacific/Auckland','协调世界时':'UTC'}
+const weekdays=['周一','周二','周三','周四','周五','周六','周日']
+const lines=(...parts)=>parts.filter(Boolean).join(' · ')
+const total=(rs,name='项')=>rs.length+' '+name
+const openSummary=rs=>'待完成 '+rs.filter(r=>!r.done).length+' / '+rs.length
+function recurring(r){
+ const d=new Date(day()+'T00:00Z'),start=new Date(r.date+'T00:00Z')
+ if(r.date>=day())return r.date
+ const months=r.period==='每年'?12:1
+ const passed=(d.getUTCFullYear()-start.getUTCFullYear())*12+d.getUTCMonth()-start.getUTCMonth()
+ function nth(k){
+  const year=start.getUTCFullYear(),month=start.getUTCMonth()+months*k
+  const last=new Date(Date.UTC(year,month+1,0)).getUTCDate()
+  return new Date(Date.UTC(year,month,Math.min(last,start.getUTCDate()))).toISOString().slice(0,10)
+ }
+ const k=Math.floor(passed/months)
+ return nth(k)>=day()?nth(k):nth(k+1)
+}
+const fees=rs=>sum(rs,r=>r.amount)
+const order=k=>(a,b)=>a[k].localeCompare(b[k])
+const cycle=(k,states)=>r=>{r[k]=states[(states.indexOf(r[k])+1)%states.length]}
+const parcelStates=['待发货','运输中','待取件','已签收']
+const contentStates=['灵感','写作中','待发布','已发布']
+const tally=r=>r.likes+r.replies+r.saves+r.shares
+const toggle={name:r=>r.done?'恢复':'完成',run:r=>{r.done=!r.done}}
+const choosePlatform=()=>choice('platform','平台',sites)
+const defs={}
+function define(key,group,name,description,keywords,fields,view){
+ defs[key]={key,group,name,description,keywords,fields,...view}
+}
+define('pantry','居家','食材库存','按标注日期排序，按份扣减，区分用完与到期。','冰箱 食材 库存 保质期 到期 临期 买了菜',
+ [txt('title','食材'),num('qty','数量'),choice('unit','单位',['份','个','盒','袋','瓶','克','千克','包']),date('date','包装标注的到期日')],
+ {sort:order('date'), summary:rs=>'有库存 '+rs.filter(r=>r.qty).length+' 种 · 3 天内到期 '+rs.filter(r=>r.qty&&span(r.date)>=0&&span(r.date)<=3).length+' 种',
+ line:r=>lines(r.title,r.qty+r.unit,r.date,r.qty?due(r.date):'已用完'),
+ action:{name:r=>r.qty?'用掉 1'+r.unit:'已用完',disabled:r=>!r.qty,run:r=>{check(r.qty>0,'库存已为零');r.qty--}}})
+define('menu','居家','随机菜单','在自选菜谱中抽一道，也可单次用本机库存筛选。','吃什么 随机菜单 抽菜 晚饭 菜谱 做饭 食谱',
+ [txt('title','菜名'),txt('needs','主要食材（用逗号隔开）',200),area('method','做法或备注',1000)],
+ {summary:rs=>rs.length?'自选菜谱 '+rs.length+' 道':'内置示例 6 道',line:r=>lines(r.title,r.needs),body:r=>r.method})
+define('ledger','账务','家庭记账','以分为单位按月计算收支和分类合计。只手动录入。','家庭记账 收支 花销 账本 开销 账单 财务 支出 收入',
+ [txt('title','项目'),choice('type','方向',['支出','收入']),money(),choice('category','分类',['餐饮','出行','居住','购物','学习','娱乐','工作','其他']),date('date','日期')],
+ {private:true,sort:(a,b)=>order('date')(b,a),summary:rs=>{
+  const month=day().slice(0,7),rows=rs.filter(r=>r.date.startsWith(month)),plus=fees(rows.filter(r=>r.type==='收入')),minus=fees(rows.filter(r=>r.type==='支出'))
+  return '本月收入 '+price(plus)+' · 支出 '+price(minus)+' · 结余 '+price(plus-minus)
+ },line:r=>lines(r.date,r.category,r.title,r.type+price(r.amount))})
+define('parcel','居家','快递取件','按预计日期看包裹，一键切换运输状态。无需快递账号。','快递 包裹 取件 驿站 物流 收货',
+ [txt('title','包裹别名'),txt('carrier','快递公司',32,true),txt('tail','运单末四位（选填）',4,true),date('date','预计到达日'),choice('status','状态',parcelStates)],
+ {private:true,sort:order('date'),validate:r=>check(!r.tail||/^[0-9A-Za-z]{4}$/.test(r.tail),'只填写末四位，不输入取件码'),
+ summary:rs=>'待取件 '+rs.filter(r=>r.status==='待取件').length+' 件 · 未签收 '+rs.filter(r=>r.status!=='已签收').length+' 件',
+ line:r=>lines(r.status,r.title,r.carrier,r.tail&&'尾号 '+r.tail,r.date),action:{name:r=>r.status==='已签收'?'重新跟进':'下一状态',run:cycle('status',parcelStates)}})
+define('journey','出行','旅行路书','安排各站到达时间、停留时长与预算，识别时间冲突。','旅游 路书 旅行 行程 景点 路线 旅程',
+ [txt('title','地点或行程'),date('start','到达时间','datetime-local'),num('mins','停留分钟',1,1440,60),money('预计花费（元）',true),txt('note','备注',200,true)],
+ {private:true,sort:order('start'),summary:rs=>{let end=0,count=0;for(const r of rs){const t=Date.parse(r.start);if(t<end)count++;end=Math.max(end,t+r.mins*60000)}return total(rs,'站')+' · 预算 '+price(fees(rs))+' · 时间冲突 '+count+' 处'},
+ line:r=>lines(done(r.done)+r.start.replace('T',' '),r.title,r.mins+' 分钟',price(r.amount)),body:r=>r.note,action:toggle})
+define('shelf','学习','我的书架','按页码算阅读进度，保留书摘和读后感。','读书 书架 小说 阅读进度 藏书 书签',
+ [txt('title','书名'),num('pages','总页数'),num('page','已读页数',0),txt('note','阅读笔记',800,true)],
+ {validate:r=>check(r.page<=r.pages,'已读页数不能超过总页数'),summary:rs=>'在读 '+rs.filter(r=>r.page<r.pages).length+' 本 · 读完 '+rs.filter(r=>r.page===r.pages).length+' 本',
+ line:r=>lines(r.title,r.page+'/'+r.pages+' 页',Math.floor(r.page/r.pages*100)+'%'),body:r=>r.note,
+ action:{name:()=> '读完',disabled:r=>r.page===r.pages,run:r=>{r.page=r.pages}}})
+define('pets','居家','宠物照料','安排喂食、梳毛、散步等日常事项，完成后可按天顺延。','宠物 猫咪 狗狗 小狗 喂食 遛狗 铲屎',
+ [txt('title','宠物昵称'),txt('task','照料事项'),date('start','下次照料时间','datetime-local'),num('days','重复间隔（天，0 表示单次）',0,365,1)],
+ {sort:order('start'),summary:rs=>'今日及以前待办 '+rs.filter(r=>!r.done&&r.start.slice(0,10)<=day()).length+' 项',
+ line:r=>lines(done(r.done)+r.title,r.task,r.start.replace('T',' '),r.last&&'上次完成 '+r.last.replace('T',' ')),
+ action:{name:r=>r.days?'完成并顺延':toggle.name(r),run:r=>{r.last=now();if(!r.days){toggle.run(r);return}r.start=datePlus(r.start.slice(0,10)<day()?day():r.start.slice(0,10),r.days)+r.start.slice(10)}}})
+define('subscription','账务','订阅管家','按原始日期推算下次续费，计算年支出。不会发起扣款。','会员 订阅 自动续费 续订 月费 年费 续费',
+ [txt('title','订阅名称'),money('每期金额（元）'),choice('period','周期',['每月','每年']),date('date','首个计费日')],
+ {private:true,sort:(a,b)=>recurring(a).localeCompare(recurring(b)),summary:rs=>'启用中的订阅年化合计 '+price(sum(rs.filter(r=>!r.done),r=>r.amount*(r.period==='每年'?1:12))),
+ line:r=>lines(r.title,r.period+price(r.amount),r.done?'暂停计算':'预计 '+recurring(r)),
+ action:{name:r=>r.done?'恢复计算':'暂停计算',run:toggle.run}})
+define('knowledge','学习','知识库','用标题、标签和全文检索卡片，可保留手填来源。','知识库 知识卡 资料 标签 全文检索 学习笔记 摘录 文献',
+ [txt('title','条目标题'),txt('tags','标签（逗号隔开）',160,true),area('body','内容',6000),txt('source','来源说明（选填）',300,true)],
+ {private:true,summary:rs=>total(rs,'条知识卡'),line:r=>lines(r.title,r.tags),body:r=>r.body+(r.source?'\n来源 · '+r.source:'')})
+define('shopping','居家','采购清单','按数量和单价估算购物总额，勾选后显示剩余预算需求。','购物 采购清单 买东西 购物车 超市 买菜清单',
+ [txt('title','物品'),num('qty','数量',1,9999),money('预计单价（元）',true)],
+ {summary:rs=>'合计 '+price(sum(rs,r=>r.qty*r.amount))+' · 待购 '+price(sum(rs.filter(r=>!r.done),r=>r.qty*r.amount)),
+ line:r=>lines(done(r.done)+r.title,'×'+r.qty,price(r.qty*r.amount)),action:{name:r=>r.done?'恢复':'已买',run:toggle.run}})
+define('packing','出行','行李清单','按行李类别打包，检查还缺什么。','行李 出门 打包 收纳 出差 旅行清单',
+ [txt('title','物品'),choice('category','放在哪里',['随身','背包','行李箱','出门前确认']),num('qty','数量',1,1000)],
+ {summary:openSummary,line:r=>lines(done(r.done)+r.title,'×'+r.qty,r.category),action:{name:r=>r.done?'取出':'装好',run:toggle.run}})
+define('course','学习','每周课表','按星期和上课时间排序，检查重叠课程。','课表 上课 课程表 每周 课程 校园',
+ [txt('title','课程'),choice('weekday','星期',weekdays),date('start','开始','time'),date('end','结束','time'),txt('room','教室',60,true)],
+ {validate:r=>check(r.start<r.end,'结束时间须晚于开始时间'),sort:(a,b)=>weekdays.indexOf(a.weekday)-weekdays.indexOf(b.weekday)||order('start')(a,b),
+ summary:rs=>{let end='',w='',n=0;for(const r of rs){if(w!==r.weekday){w=r.weekday;end=''}if(r.start<end)n++;if(r.end>end)end=r.end}return '今天 '+rs.filter(r=>r.weekday===weekdays[(new Date(Date.now()).getDay()+6)%7]).length+' 节 · 每周冲突 '+n+' 处'},
+ line:r=>lines(r.weekday,r.start+'–'+r.end,r.title,r.room)})
+define('grade','学习','成绩试算','按各科得分、满分和权重计算百分制加权均分。','成绩 学分 加权 平均分 考试 分数',
+ [txt('title','科目'),num('score','得分',0,10000,80),num('max','满分',1,10000,100),num('weight','权重',1,1000,1)],
+ {private:true,validate:r=>check(r.score<=r.max,'得分不能高于满分'),summary:rs=>rs.length?'加权均分 '+(sum(rs,r=>r.score/r.max*r.weight)*100/sum(rs,r=>r.weight)).toFixed(2):'暂无成绩',
+ line:r=>lines(r.title,r.score+'/'+r.max,'权重 '+r.weight)})
+define('chores','居家','家务轮值','按名单自动轮换下一位，完成后更新下一次日期。','值日 家务 分工 清洁 轮班 打扫',
+ [txt('title','家务'),txt('names','轮值别名（逗号隔开）',140),date('date','下次日期'),num('days','间隔天数',1,365,7)],
+ {private:true,validate:r=>check(split(r.names).length>0,'请填写至少一个别名'),sort:order('date'),summary:rs=>'到期 '+rs.filter(r=>r.date<=day()).length+' 项',
+ line:r=>lines(r.title,r.date,'轮到 '+split(r.names)[r.turn%split(r.names).length]),action:{name:()=> '轮换',run:r=>{r.turn++;r.date=datePlus(r.date,r.days)}}})
+define('borrow','居家','借还登记','借出与借入分开记录，标出归还日期。','借出 借入 借还 还书 归还',
+ [txt('title','物品'),choice('direction','方向',['借出','借入']),txt('who','对方别名'),date('date','预计归还日期')],
+ {private:true,sort:order('date'),summary:rs=>'待归还 '+rs.filter(r=>!r.done).length+' 件 · 已过期 '+rs.filter(r=>!r.done&&r.date<day()).length+' 件',
+ line:r=>lines(r.direction,r.title,r.who,r.done?'已归还':r.date+' '+due(r.date)),action:{name:r=>r.done?'恢复':'已归还',run:toggle.run}})
+define('warranty','居家','保修台账','记保修截止日期与凭证存放位置，优先显示临期物品。','保修 凭证 维修 电器 质保 过保',
+ [txt('title','物品'),date('date','保修截止日'),txt('place','凭证存放位置',180,true)],
+ {private:true,sort:order('date'),summary:rs=>'30 天内到期 '+rs.filter(r=>span(r.date)>=0&&span(r.date)<=30).length+' 件',
+ line:r=>lines(r.title,r.date,due(r.date)),body:r=>r.place})
+define('worldtime','出行','世界时钟','按城市显示当地日期与时间，使用设备自带时区规则。','时差 时区 世界钟 时间 海外 会议时间',
+ [txt('title','显示名称'),choice('city','城市',Object.keys(zones))],
+ {summary:rs=>total(rs,'个时钟'),line:r=>lines(r.title,new Intl.DateTimeFormat('zh-CN',{timeZone:zones[r.city],month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(Date.now())))})
+define('flash','学习','复习卡','问题和答案分开，按掌握情况安排下次复习。','复习 闪卡 背词 单词 记忆卡 错题',
+ [txt('title','问题',240),area('answer','答案',1500)],
+ {summary:rs=>'今天待复习 '+rs.filter(r=>r.next<=day()).length+' 张',sort:order('next'),
+ line:r=>lines(r.title,r.next+' 复习'),body:r=>r.answer,
+ action:{name:()=> '记住了',run:r=>{r.next=datePlus(day(),[1,3,7,14,30][Math.min(4,r.turn)]);r.turn++}},
+ secondary:{name:()=> '再练',run:r=>{r.turn=0;r.next=day()}}})
+define('content','创作','选题排期','从灵感到发布按时间看进度，只做计划，不会代发。','选题 发布排期 创作 小红书运营 抖音运营 内容日历 灵感 自媒体',
+ [txt('title','选题'),choosePlatform(),date('start','计划时间','datetime-local'),choice('status','进度',contentStates),{...area('note','目标和素材',600),optional:true}],
+ {private:true,sort:order('start'),summary:rs=>'待发布 '+rs.filter(r=>r.status==='待发布').length+' 篇 · 已发布 '+rs.filter(r=>r.status==='已发布').length+' 篇',
+ line:r=>lines(r.start.replace('T',' '),r.platform,r.title,r.status),body:r=>r.note,action:{name:r=>r.status==='已发布'?'重新规划':'推进一步',run:cycle('status',contentStates)}})
+define('performance','创作','作品复盘','录入作品公开数据，按平台查看互动次数和每百次曝光对应互动。','作品复盘 互动率 数据分析 运营报表 播放量 点赞 收藏',
+ [txt('title','作品'),choosePlatform(),num('views','曝光或播放次数',1,1000000000),...['likes','replies','saves','shares'].map((k,i)=>num(k,['赞','评论','收藏','分享'][i]+'（未知请留空）',0,1000000000,'' )).map(x=>({...x,optional:true}))],
+ {private:true,summary:rs=>total(rs,'条样本')+' · 互动含赞、评、藏、分享',
+ line:r=>lines(r.platform,r.title,r.views+' 次曝光',complete(r)?tally(r)+' 次互动 · 每百次曝光 '+(100*tally(r)/r.views).toFixed(2):'部分互动未知，不计算比率')})
+define('script','创作','口播时长','粘贴文稿，按语速与留白估算时长，逐段试算。','文案 口播 脚本 时长 语速 字数 视频 配音',
+ [txt('title','脚本名'),area('body','文稿',8000),num('speed','每分钟估算字数',30,800,240),num('pause','额外留白（秒）',0,3600)],
+ {private:true,summary:rs=>'估算总时长 '+sum(rs,r=>seconds(r))+' 秒',
+ line:r=>lines(r.title,count(r.body)+' 字','约 '+seconds(r)+' 秒'),body:r=>r.body.split(/\n+/).filter(x=>x.trim()).map((p,i)=>'第 '+(i+1)+' 段 · 约 '+Math.ceil(60*count(p)/r.speed)+' 秒\n'+p).join('\n\n')})
+const count=t=>Array.from(t.replace(/[\s\p{P}]/gu,'')).length
+const seconds=r=>Math.ceil(count(r.body)*60/r.speed)+r.pause
+const complete=r=>['likes','replies','saves','shares'].every(k=>Number.isInteger(r[k]))
+const split=s=>[...new Set(s.split(/[，,、]+/).map(t=>t.trim()).filter(Boolean))]
+const defaults=[
+ {title:'番茄炒蛋',needs:'番茄,鸡蛋',method:'家常快炒'},
+ {title:'青椒土豆丝',needs:'青椒,土豆',method:'家常快炒'},
+ {title:'香菇青菜',needs:'香菇,青菜',method:'清炒'},
+ {title:'葱油拌面',needs:'面条,小葱',method:'简易面食'},
+ {title:'南瓜小米粥',needs:'小米,南瓜',method:'热粥'},
+ {title:'玉米炒豌豆',needs:'玉米,豌豆',method:'家常快炒'}
+]
+function menu(rows,filter='',pantry=null,previous=''){
+ const choices=rows.length?rows:defaults
+ const have=pantry&&new Set(pantry.filter(r=>r.qty>0&&r.date>=day()).map(r=>r.title))
+ const exclude=split(filter)
+ const matches=choices.filter(r=>split(r.needs).length&&(!have||split(r.needs).every(x=>have.has(x)))&&!exclude.some(t=>[r.title,r.needs].some(x=>x.includes(t))))
+ check(matches.length,'没有符合条件的菜，请检查名称与库存，或调整排除词。')
+ const next=matches.filter(r=>r.title!==previous),pool=next.length?next:matches
+ return {...pool[Math.floor(Math.random()*pool.length)],total:matches.length}
+}
+function record(key,obj,prev={}){
+ const d=defs[key],r={}
+ check(obj&&Object.getPrototypeOf(obj)===Object.prototype&&Object.keys(obj).every(k=>d.fields.some(f=>f.name===k)),'记录字段不匹配')
+ for(const f of d.fields){
+  const v=obj[f.name]
+  const err='请检查「'+f.label+'」'
+  check(typeof v==='string'||typeof v==='number',err)
+  const value=String(v).trim()
+  if(!value&&f.optional){r[f.name]='';continue}
+  check(value.length&&value.length<=(f.max&&['text','textarea'].includes(f.type)?f.max:250)&&!/[\u0000-\u0008\u000b-\u001f\u007f\u202a-\u202e\u2066-\u2069]/u.test(value),err)
+  switch(f.type){
+   case 'money':{
+    check(/^\d{1,7}(\.\d{1,2})?$/.test(value),f.label+' 最多七位整数和两位小数')
+    const [yuan,fen='']=value.split('.')
+    r[f.name]=Number(yuan)*100+Number(fen.padEnd(2,'0'))
+    check(f.zero||r[f.name]>0,'金额需大于 0')
+    break
+   }
+   case 'integer':
+    check(/^\d+$/.test(value)&&+value>=f.min&&+value<=f.max,err+'，请输入 '+f.min+' 至 '+f.max+' 之间的整数')
+    r[f.name]=+value;break
+   case 'date':case 'datetime-local':{
+    const t=value.slice(0,10)
+    check(/^\d{4}-\d\d-\d\d$/.test(t)&&t>='1900-01-01'&&t<='9900-12-31'&&Number.isFinite(Date.parse(t))&&new Date(t).toISOString().startsWith(t),err)
+    if(f.type==='datetime-local')check(/^T([01]\d|2[0-3]):[0-5]\d$/.test(value.slice(10))&&Number.isFinite(Date.parse(value)),err)
+    else check(value===t,err)
+    r[f.name]=value;break
+   }
+   case 'time':check(/^([01]\d|2[0-3]):[0-5]\d$/.test(value),err);r[f.name]=value;break
+   case 'select':check(f.values.includes(value),err);r[f.name]=value;break
+   case 'text':check(!/[\n\r\t]/.test(value),err);r[f.name]=value;break
+   case 'textarea':r[f.name]=value;break
+   default:throw Error('不支持的字段')
+  }
+ }
+ if(key==='menu')check(split(r.needs).length,'请填写主要食材')
+ if(key==='script')check(count(r.body),'请填写实际文稿')
+ if(key==='flash'&&prev.title&&prev.title!==r.title)prev={}
+ d.validate?.(r)
+ return {...r,done:!!prev.done,turn:prev.turn||0,next:prev.next||day(),last:prev.last||''}
+}
+function input(key,r){
+ return Object.fromEntries(defs[key].fields.map(f=>[f.name,f.type==='money'?(r[f.name]/100).toFixed(2):r[f.name]]))
+}
+function extra(key,rows){
+ if(key==='ledger'){
+  const hist=new Map()
+  for(const r of rows){
+   const tag=r.date.slice(0,7)+' · '+r.type+' · '+r.category
+   hist.set(tag,(hist.get(tag)||0)+r.amount)
+  }
+  return [...hist].map(([tag,n])=>tag+' '+price(n))
+ }
+ if(key==='performance'){
+  const results=[]
+  for(const site of sites){
+   const all=rows.filter(r=>r.platform===site),eligible=all.filter(complete)
+   if(!all.length)continue
+   const label=site+' · 完整样本 '+eligible.length+'/'+all.length
+   results.push(eligible.length?label+' · 每百次曝光 '+(100*sum(eligible,tally)/sum(eligible,r=>r.views)).toFixed(2)+' 次互动':label+' · 缺少数据')
+  }
+  return results
+ }
+ return []
+}
+function sort(key,rs){if(defs[key].sort)rs.sort(defs[key].sort)}
+function act(key,r,second=false){
+ const action=second?defs[key].secondary:defs[key].action
+ check(action&&!action.disabled?.(r),'这个操作不可用')
+ action.run(r)
+}
+function list(key,rs){
+ const d=defs[key]
+ return rs.map(r=>d.line(r))
+}
+function detail(key,rs){
+ const d=defs[key]
+ return {summary:d.summary(rs),extra:extra(key,rs),
+  records:rs.map((r,index)=>({index,line:d.line(r),body:d.body?.(r)||'',input:input(key,r),
+   action:d.action&&!d.action.disabled?.(r)?d.action.name(r):'',secondary:d.secondary?.name(r)||''}))}
+}
+const manifests=Object.values(defs).map(d=>({
+ id:'zhixu.'+d.key,manifestVersion:1,version:'1.1.0',name:d.name,description:d.description,keywords:d.keywords,
+ group:d.group,fields:d.fields,ownerApprovedAdd:null,defaultEnabled:false,
+ distribution:{kind:'declarative',containsExecutable:false},permissions:['own.records.readwrite'],
+ optionalPermissions:d.key==='menu'?['pantry.names.once']:[],
+ privateCard:!!d.private,sizes:['S','M','L'],
+ agentCall:d.private?null:{action:'summary',approval:'explicit-owner-one-time',maxResults:10,input:{}}
+}))
+root.ZhixuDaily=Object.freeze({summary:(k,rs)=>defs[k].summary(rs),manifests,record,input,sort,act,list,detail,menu,day,now})
+})(globalThis)
+
+;// Trusted application code. Catalogs never supply handlers.
+(function(root){
+'use strict'
+if(typeof module==='object'&&module.exports){require('./daily.js');require('./social.js')}
+const daily=root.ZhixuDaily,social=root.ZhixuSocial
+const tools=['fetch_xiaohongshu_note','fetch_wechat_article','read_douyin_share','read_douyin_snapshot','compare_douyin_snapshots']
+const labels=['小红书笔记','微信公众号正文','抖音公开分享','读抖音快照','对比抖音快照']
+const definitions=[
+ ['todo','待办','记下要做的事，点一下勾销','清单 提醒我 要做 买菜 事务 todo'],
+ ['agenda','日程','按本地时间排列约会与会议','日历 安排 会议 行程 明天'],
+ ['progress','任务进度','记录项目完成百分比','进度 项目 任务 到哪了'],
+ ['brief','每日简报','汇总已安装的待办、今日日程与进度，只在此页计算','日报 早报 今天 简报'],
+ ['weather','天气手记','手填地点与气温，保留观测记录，无实时预报','天气 气温 温度 下雨'],
+ ['memo','便签','随手写一句，保留记录','笔记 随手记 备忘'],
+ ['focus','专注','倒计时，关页回来按结束时间续算','番茄 计时 专心'],
+ ['habit','习惯','按本地日期打卡，同一天只计一次','打卡 喝水 运动'],
+ ['countdown','倒计时','显示离目标日期还有几天','纪念日 还有几天 倒数'],
+ ['study','学业','记录科目与学习分钟数，累计时长','学习 课程 学时'],
+ ['commute','通勤','按手填路线与耗时估算从现在出发的到达时间，不取定位','上班 下班 路线 多久 到达'],
+ ['collect','收录草稿','手动输入房间别名和节选，只留在此浏览器，不投递、不读聊天','记忆 收录 保存片段 房间'],
+ ['activity','AI 工作动态','仅显示宿主提供的当前活动任务，有任务才上卡','动态 小机 工作'],
+ ['reader','外部阅读','三站公开链接需宿主连接。主动导出的快照可本地摘要及对比','小红书 微信 公众号 抖音 分享 快照'],
+ ['skin','夜色','独立深色主题，卸载恢复浅色','皮肤 主题 深色 夜间'],
+ ['board','专业看板','单独展开三个固定槽位的完整内容','看板 专业版 大屏']
+]
+const copy=structuredClone, json=JSON.stringify
+function check(v,msg='请求无效，请重新打开详情'){if(!v)throw Error(msg)}
+const manifests=definitions.map(([key,name,description,keywords])=>({
+ id:'zhixu.'+key,manifestVersion:1,version:'1.1.0',name,description,keywords,
+ ownerApprovedAdd:['todo','agenda','memo','countdown','study','progress'].includes(key)?{
+  action:'add',approval:'explicit-owner-one-time',input:{text:'1..120',value:({agenda:'YYYY-MM-DDTHH:mm',countdown:'YYYY-MM-DD',study:'minutes 1..1440',progress:'integer 0..100'})[key]||'empty string'}
+ }:null,
+ defaultEnabled:false,distribution:{kind:'declarative',containsExecutable:false},
+ permissions:({reader:tools,brief:['todo.read','agenda.read','progress.read'],activity:['host.activeTasks.read'],skin:['ui.theme'],board:['ui.expandSlots']})[key]||['own.records.readwrite'],
+ sizes:['skin','board'].includes(key)?[]:['S','M','L'],
+ agentCall:['reader','skin','board','collect'].includes(key)?null:{action:'summary',approval:'explicit-owner-one-time',maxResults:10,input:{}}
+}))
+manifests.push(...daily.manifests)
+const originalReader=manifests.find(m=>m.id==='zhixu.reader')
+const readerIndex=manifests.indexOf(originalReader)
+manifests[readerIndex]={...originalReader,agentCall:{action:'article-digest',approval:'explicit-owner-one-time',maxResults:1,input:{}},optionalPermissions:['article.digest.once','knowledge.add.once','content.add.once'],version:'1.2.0',name:'社媒阅读与分析',description:'抖音、小红书、公众号公开链接用本机启动器。粘贴正文或导出快照，提要、核查提示与多篇对比。',keywords:originalReader.keywords+' 社媒 一键分析 一键阅读 外部阅读 视频号 微博 快手 哔哩哔哩 知乎 文案 分析 爆款 提要 社交媒体'}
+const byId=new Map(manifests.map(m=>[m.id,m]))
+function meta(id){const m=byId.get(id);check(m);return m}
+function versions(id){
+ const m=meta(id)
+ return m.version==='1.2.0'?['1.0.0','1.1.0','1.2.0']:['1.0.0','1.1.0']
+}
+function bundle(id,v=meta(id).version){
+ check(versions(id).includes(v))
+ const m=id==='zhixu.reader'&&v!=='1.2.0'?originalReader:meta(id)
+ return json({...m,version:v,sizes:v==='1.0.0'?m.sizes.slice(0,2):m.sizes})
+}
+function find(q=''){
+ const query=q.toLowerCase().replace(/拉一个|帮我|插件|拉取|我想要|装一个|找一个|拉|安装|[ ，。？]/g,'')
+ return copy(manifests.map(m=>[m,Math.max(0,...[m.name,m.id.slice(6),...m.keywords.split(' ')].map(k=>query.includes(k)?k.length:k.includes(query)?1:0))]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]))
+}
+function day(t=Date.now()){const d=new Date(t);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
+function create(storage){
+ const key='zhixu.market.local.v1'
+ const read=()=>storage.getItem(key)
+ let raw=read(),s=raw===null?{apps:{},data:{},slots:{S:null,M:null,L:null},grants:[],rev:0}:JSON.parse(raw)
+ check(s?.apps&&s.data&&s.slots&&Array.isArray(s.grants)&&Number.isSafeInteger(s.rev),'记录异常，请保留原存储并恢复备份')
+ for(const [id,a] of Object.entries(s.apps))bundle(id,a.version)
+ let staged=null,generation=0,tasks=[],pending=new Map(),alive=true
+ function fresh(){check(alive&&read()===raw,'另一窗口有修改或已退出，请刷新后重试')}
+ function save(fn){
+  fresh()
+  const next=copy(s);fn(next);next.rev++
+  const encoded=json(next)
+  try{storage.setItem(key,encoded)}catch{throw Error('保存失败，原记录保留，请检查存储空间后重试')}
+  raw=encoded;s=next;pending.clear();staged=null
+ }
+ function installed(id){fresh();meta(id);check(s.apps[id],'请先安装');return s.apps[id]}
+ function slot(size,id){
+  check(['S','M','L'].includes(size))
+  if(id)check(JSON.parse(bundle(id,installed(id).version)).sizes.includes(size),'请升级后再选这个尺寸')
+  save(n=>n.slots[size]=id||null)
+ }
+ function layout(mode){
+  const plan=new Map([['学习',['countdown','study','agenda']],['工作',['commute','todo','progress']],['日常',['weather','habit','brief']],['下厨',['menu','shopping','pantry']],['旅行',['worldtime','packing','journey']],['创作',['content','script','performance']],['读书',['shelf','flash','knowledge']]]).get(mode)
+  check(plan)
+  const ids=plan.map(k=>'zhixu.'+k)
+  const missing=ids.filter((id,i)=>!s.apps[id]||!JSON.parse(bundle(id,s.apps[id].version)).sizes.includes('SML'[i]))
+  check(!missing.length,'请先安装或更新 '+missing.map(k=>meta(k).name).join('、')+'，原布局已保留')
+  save(n=>ids.forEach((id,i)=>n.slots['SML'[i]]=id))
+ }
+ function install(bytes,consent){
+  check(consent===true,'未授权，保持原状')
+  check(typeof bytes==='string'&&bytes.length<4096)
+  const {id,version}=JSON.parse(bytes)
+  check(bytes===bundle(id,version),'包与宿主核准版本不符，请重新获取')
+  const prev=s.apps[id]?.version
+  check(!prev||prev<version,'版本无变化或需要使用回滚')
+  save(n=>{
+   n.apps[id]={version,prev:prev||null};n.data[id]??=[]
+   if(id==='zhixu.reader')n.grants=[]
+   if(!prev&&!meta(id).privateCard&&id!=='zhixu.collect'){const k=JSON.parse(bytes).sizes.find(k=>!n.slots[k]);if(k)n.slots[k]=id}
+  })
+ }
+ function remove(id,rollback=false){
+  const a=installed(id)
+  if(rollback)check(versions(id).includes(a.prev)&&a.prev<a.version)
+  save(n=>{
+   if(rollback)n.apps[id]={version:a.prev,prev:null}
+   else delete n.apps[id]
+   for(const k of Object.keys(n.slots))if(n.slots[k]===id&&(!rollback||!JSON.parse(bundle(id,a.prev)).sizes.includes(k)))n.slots[k]=null
+   if(id==='zhixu.reader')n.grants=[]
+  })
+  if(id==='zhixu.activity')tasks=[]
+ }
+ function validateEntry(id,text='',value=''){
+  installed(id);const kind=id.slice(6)
+  check(!meta(id).fields&&meta(id).permissions[0]==='own.records.readwrite')
+  check(typeof text==='string'&&text.trim()&&text.length<=120&&!/[\p{Cc}\p{Cf}]/u.test(text),'请填写 1 至 120 字')
+  text=text.trim()
+  if(['commute','focus','progress','study','weather'].includes(kind)){
+   const [lo,hi]=({commute:[1,1440],focus:[1,180],progress:[0,100],study:[1,1440],weather:[-100,70]})[kind]
+   check(/^-?\d+$/.test(value)&&+value>=lo&&+value<=hi,'请输入整数 '+lo+' 至 '+hi)
+   value=+value
+  }else if(['agenda','countdown'].includes(kind)){
+   check(typeof value==='string'&&value.length===(kind==='agenda'?16:10)&&/^\d{4}-\d\d-\d\d(T\d\d:\d\d)?$/.test(value)&&Number.isFinite(Date.parse(value))&&new Date(value.slice(0,10)).toISOString().startsWith(value.slice(0,10)),'请选有效日期')
+  }else if(kind==='collect'){
+   check(typeof value==='string'&&value.trim()&&value.length<=48,'请填目标房间别名')
+  }else value=''
+  return {text,value}
+ }
+ function add(id,title='',input=''){
+  const {text,value}=validateEntry(id,title,input),kind=id.slice(6)
+  const at=Date.now()
+  save(n=>{
+   let rows=n.data[id]
+   if(kind==='habit')check(!rows.some(r=>r.text===text&&day(r.at)===day()),'今天已打卡')
+   if(kind==='progress')rows=n.data[id]=rows.filter(r=>r.text!==text)
+   if(kind==='focus')rows.length=0
+   rows.unshift({text,value,at,done:false})
+   if(kind==='agenda')rows.sort((a,b)=>a.value.localeCompare(b.value))
+  })
+ }
+ function edit(id,index,toggle=false){
+  installed(id);check(Number.isInteger(index)&&s.data[id][index])
+  save(n=>{const rows=n.data[id];if(toggle){check(id==='zhixu.todo');rows[index].done=!rows[index].done}else rows.splice(index,1)})
+ }
+ function record(id,obj,index=null){
+  installed(id);check(meta(id).fields)
+  const k=id.slice(6)
+  save(n=>{
+   const records=n.data[id]
+   if(index===null){
+    check(records.length<500,'单个插件最多保留 500 条，请先整理旧记录。')
+    records.unshift(daily.record(k,obj))
+   }else{
+    check(Number.isInteger(index)&&records[index])
+    records[index]=daily.record(k,obj,records[index])
+   }
+   daily.sort(k,records)
+  })
+ }
+ function detail(id){
+  installed(id);check(meta(id).fields)
+  return copy(daily.detail(id.slice(6),s.data[id]))
+ }
+ function advance(id,index,secondary=false){
+  installed(id);check(meta(id).fields&&Number.isInteger(index)&&s.data[id][index])
+  save(n=>{daily.act(id.slice(6),n.data[id][index],secondary);daily.sort(id.slice(6),n.data[id])})
+ }
+ function chooseMenu(exclude='',allowPantry=false,previous=''){
+  installed('zhixu.menu')
+  check(typeof exclude==='string'&&exclude.length<=200&&typeof previous==='string')
+  if(allowPantry===true)installed('zhixu.pantry')
+  const pantry=allowPantry===true?s.data['zhixu.pantry'].map(({title,qty,date})=>({title,qty,date})):null
+  return copy(daily.menu(s.data['zhixu.menu'],exclude,pantry,previous))
+ }
+ function rows(id){
+  installed(id)
+  const kind=id.slice(6),data=s.data[id]
+  if(meta(id).fields)return daily.list(kind,data)
+  if(kind==='brief'){
+   const use=k=>s.apps['zhixu.'+k]?s.data['zhixu.'+k]:[]
+   return ['未完待办 '+use('todo').filter(x=>!x.done).length,'今日日程 '+use('agenda').filter(x=>x.value.startsWith(day())).length,'进行中项目 '+use('progress').filter(x=>x.value<100).length]
+  }
+  if(kind==='reader')return ['已开启 '+s.grants.length+' / 5 项']
+  if(kind==='activity')return [...tasks]
+  return data.map(({text,value,done,at})=>{
+   switch(kind){
+    case 'commute':return text+' · '+value+' 分钟，预计 '+new Date(Date.now()+value*60000).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})
+    case 'collect':return '待确认 · '+value+' · '+text
+    case 'todo':return (done?'已完成 · ':'待办 · ')+text
+    case 'agenda':return value.replace('T',' ')+' '+text
+    case 'progress':return text+' '+value+'%'
+    case 'focus':return text+' · '+(at+value*60000>Date.now()?Math.ceil((at+value*60000-Date.now())/1000)+' 秒':'已结束')
+    case 'countdown':return text+' · '+((Date.parse(value)-Date.parse(day()))/86400000)+' 天'
+    case 'habit':return day(at)+' ✓ '+text
+    case 'study':return text+' '+value+' 分钟'
+    case 'weather':return day(at)+' '+text+' '+value+'°C'
+    default:return text
+   }
+  })
+ }
+ function card(id,size){
+  check(JSON.parse(bundle(id,installed(id).version)).sizes.includes(size))
+  const lines=rows(id)
+  if(id==='zhixu.activity'&&!lines.length)return null
+  if(meta(id).fields){
+   const x={summary:daily.summary(id.slice(6),s.data[id])}
+   if(!['worldtime','flash','content','script','journey','parcel','course','pets','shelf','knowledge','borrow','subscription','warranty','chores'].includes(id.slice(6))||!lines.length)lines.unshift(x.summary)
+  }
+  if(id==='zhixu.study')lines.unshift('累计 '+s.data[id].reduce((a,b)=>a+b.value,0)+' 分钟')
+  return {id,size,title:meta(id).name,lines:lines.slice(0,{S:1,M:3,L:10}[size])}
+ }
+ function recordsOnly(id){
+  installed(id)
+  check(meta(id).permissions[0]==='own.records.readwrite','此插件不包含可备份的本地记录')
+ }
+ function backup(id){
+  recordsOnly(id)
+  return json({schema:'zhixu-records-v1',plugin:id,rows:s.data[id]})
+ }
+ function restore(id,rawText,yes=false){
+  recordsOnly(id)
+  check(typeof rawText==='string'&&rawText.length<=5000000,'备份文件太大')
+  let doc
+  try{doc=JSON.parse(rawText)}catch{throw Error('无法读取备份，请使用导出的原始 JSON 文件')}
+  check(doc?.schema==='zhixu-records-v1'&&doc.plugin===id&&Array.isArray(doc.rows)&&Object.keys(doc).length===3&&doc.rows.length<=5000,'备份与插件不匹配或格式不对')
+  check(!s.data[id].length,'本机已有记录，未覆盖。请在没有记录的同一插件内恢复。')
+  const k=id.slice(6)
+  if(meta(id).fields)check(doc.rows.length<=500,'超过插件的单次记录上限')
+  const validated=doc.rows.map(row=>{
+   check(row&&Object.getPrototypeOf(row)===Object.prototype&&typeof row.done==='boolean','备份有无效记录')
+   if(meta(id).fields){
+    const keys=[...meta(id).fields.map(f=>f.name),'done','turn','next','last'].sort()
+    check(json(Object.keys(row).sort())===json(keys),'备份中含未登记字段')
+    check(Number.isSafeInteger(row.turn)&&row.turn>=0&&row.turn<1000000&&typeof row.next==='string'&&/^\d{4}-\d\d-\d\d$/.test(row.next)&&Number.isFinite(Date.parse(row.next))&&typeof row.last==='string'&&(!row.last||/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(row.last)),'记录状态有误')
+    const normalized=daily.record(k,daily.input(k,row),row)
+    check(keys.every(field=>normalized[field]===row[field]),'备份字段不匹配')
+    return normalized
+   }
+   const v=validateEntry(id,row.text,row.value)
+   check(v.text===row.text&&v.value===row.value&&Object.keys(row).length===4&&Number.isSafeInteger(row.at)&&row.at>0&&row.at<8640000000000000,'备份内容不匹配')
+   return {...v,done:row.done,at:row.at}
+  })
+  if(yes===true)save(n=>{n.data[id]=validated})
+  return {name:meta(id).name,count:validated.length}
+ }
+ function stageArticle(doc){
+  check(installed('zhixu.reader').version==='1.2.0','请先更新社媒阅读')
+  check(doc&&typeof doc.text==='string'&&doc.text.trim(),'请先选择一篇带正文的资料')
+  const a=social.analyze(doc)
+  const output={platform:a.doc.platform,title:a.doc.title,summary:a.summary,keywords:a.keywords,verify:a.verify}
+  pending.clear();staged={output,expires:Date.now()+60000,start:performance.now()}
+  return copy(output)
+ }
+ function propose(req,session){
+  check(typeof session==='string'&&session&&req&&Object.keys(req).sort().join()==='action,args,pluginId')
+  const {pluginId:id,action,args}=req,a=installed(id),m=JSON.parse(bundle(id,a.version))
+  check(args&&Object.getPrototypeOf(args)===Object.prototype)
+  let checked={}
+  if(action==='add'){
+   check(m.ownerApprovedAdd&&Object.keys(args).sort().join()==='text,value'&&typeof args.text==='string')
+   check(['string','number'].includes(typeof args.value))
+   if(m.ownerApprovedAdd.input.value==='empty string')check(args.value==='')
+   checked=validateEntry(id,args.text,args.value)
+  }else if(action==='article-digest'){
+   check(m.agentCall?.action===action&&Object.keys(args).length===0&&staged&&Date.now()<staged.expires&&performance.now()-staged.start<60000,'请本人重新选择本次可用的文章')
+  }else check(m.agentCall?.action==='summary'&&action==='summary'&&Object.keys(args).length===0)
+  const token=crypto.randomUUID(),expires=Date.now()+60000
+  // New proposals replace only their own session; global invalidation on
+  // data writes, revocation, selection changes, and closure stays unchanged.
+  // Expired entries are pruned; never silently evict another session's ticket.
+  for(const [key,p] of pending){
+   if(p.session===session||p.expires<=Date.now()||performance.now()-p.start>=60000)pending.delete(key)
+  }
+  check(pending.size<32,'待审批会话已满，请先处理或等待过期后重试')
+  pending.set(token,{id,session,expires,start:performance.now(),action,checked,digest:action==='article-digest'?staged.output:null})
+  staged=null
+  if(action==='article-digest')return {token,session,expires,id,version:a.version,action,args:{},scope:'仅本次选定的提要、标题、关键词与待核对原句',permissions:['article.digest.once'],limit:1}
+  return {token,session,expires,id,version:a.version,action,args:copy(checked),scope:'本地插件',permissions:copy(m.permissions),limit:action==='add'?1:10}
+ }
+ function approve(token,session,yes){
+  const p=pending.get(token);pending.delete(token)
+  check(yes===true&&p&&p.session===session&&p.expires>Date.now()&&performance.now()-p.start<60000,'未批准或已失效，请重新提案')
+  installed(p.id)
+  if(p.action==='article-digest')return p.digest
+  if(p.action==='add'){
+   add(p.id,p.checked.text,p.checked.value)
+   return {saved:true}
+  }
+  return rows(p.id).slice(0,10)
+ }
+ function grant(tool,on){
+  installed('zhixu.reader');check(tools.includes(tool)&&typeof on==='boolean')
+  save(n=>{n.grants=n.grants.filter(x=>x!==tool);if(on)n.grants.push(tool)})
+ }
+ async function reader(tool,input,call){
+  installed('zhixu.reader');check(s.grants.includes(tool),'请先开启这一项权限')
+  const i=tools.indexOf(tool),rev=s.rev,gen=generation
+  check(i>=0)
+  let args
+  if(i<3){
+   check(typeof input==='string'&&input.length<=4096&&!/[\s\\]/.test(input)&&/^https:\/\/[a-z0-9.]+\//.test(input),'请粘贴 HTTPS 公开链接')
+   check(social.link(input).site===i,'请检查平台和链接')
+   const url=new URL(input)
+   check([['www.xiaohongshu.com','m.xiaohongshu.com','xhslink.com','xiaohongshu.com'],['mp.weixin.qq.com'],['www.douyin.com','v.douyin.com','douyin.com','m.douyin.com','www.iesdouyin.com']][i].includes(url.hostname)&&url.pathname!=='/'&&!url.hash&&!url.username&&!url.password&&!url.port,'请检查平台和链接')
+   args=i===2?{share:input}:{url:input}
+   check(call,'当前未连接公开阅读服务，链接未发送')
+  }else{
+   check(Array.isArray(input)&&input.length>0&&input.length<=(i===3?1:5),'请选择 1 至 5 份快照，单读只选一份')
+   const summaries=input.map(str=>{
+    check(typeof str==='string'&&new TextEncoder().encode(str).length<=180000)
+    const x=JSON.parse(str)
+    check(x?.schema==='douyin-visible-v1'&&typeof x.url==='string'&&/^https:\/\/(www\.)?douyin\.com\/(user|video|note)\/[\w-]+/.test(x.url)&&(x.works===undefined||Array.isArray(x.works)),'请选择有效的抖音可见快照')
+    const sample=x.url.includes('/user/')?(x.works||[]).slice(0,50):[x]
+    const likes=sample.map(r=>r?.metrics?.likes).filter(v=>typeof v==='number'&&Number.isFinite(v)&&v>=0).sort((a,b)=>a-b)
+    const middle=Math.floor(likes.length/2)
+    return {样本条数:sample.length,已知点赞数样本:likes.length,点赞中位数:likes.length?(likes[middle]+likes[Math.floor((likes.length-1)/2)])/2:null,标题:sample.slice(0,5).map(r=>String(r?.title||r?.text||'无标题').slice(0,80))}
+   })
+   if(!call)return summaries
+   args=i===3?{snapshot:input[0]}:{snapshots:input}
+  }
+  const result=await call(tool,args)
+  fresh();check(gen===generation&&s.rev===rev,'权限或状态已变，结果已丢弃')
+  return result
+ }
+ return {find,layout,backup,restore,stageArticle,record,detail,advance,chooseMenu,install,remove,slot,add,edit,rows,card,grant,reader,propose,approve,
+  state(){fresh();return copy({apps:s.apps,slots:s.slots,grants:s.grants})},
+  active(list){installed('zhixu.activity');check(Array.isArray(list)&&list.every(t=>typeof t==='string'&&t.length<=120));tasks=list.slice(0,10);pending.clear()},
+  cancel(){pending.clear();staged=null},revoke(){pending.clear();staged=null;tasks=[];generation++},close(){alive=false;staged=null;pending.clear();tasks=[]}}
+}
+root.Zhixu={create,find,bundle,versions,tools:copy(tools),labels:copy(labels)}
+})(globalThis)
+
+;'use strict'
+const $=s=>document.querySelector(s),dlg=$('dialog'),detail=$('#detail'),query=$('#query')
+let market,only=false,timer,reading
+function el(parent,tag,text,cls){
+ const node=document.createElement(tag);node.textContent=text??'';if(cls)node.className=cls;parent.append(node);return node
+}
+function notify(msg){
+ if(dlg.open){clearTimeout(timer);$('#warn').textContent=msg;timer=setTimeout(()=>$('#warn').textContent='',4200);return}
+ clearTimeout(timer);$('#status').textContent=msg
+ timer=setTimeout(()=>$('#status').textContent='',4500)
+}
+function button(parent,label,fn,main){
+ const b=el(parent,'button',label,main?'primary':'')
+ b.onclick=async()=>{try{await fn()}catch(e){notify(e.message)}}
+ return b
+}
+const groups={
+ '基础':['todo','agenda','progress','brief','weather','memo','focus','habit','countdown','study','commute'],
+ '创作':['reader'],'界面':['board','skin','activity','collect']
+}
+function groupOf(m){
+ return m.group||Object.keys(groups).find(g=>groups[g].includes(m.id.slice(6)))||'基础'
+}
+let group='全部'
+function filters(){
+ const panel=$('#filters')
+ panel.replaceChildren()
+ for(const g of ['全部','基础','创作','居家','账务','学习','出行','界面']){
+  button(panel,g,()=>{group=g;render()},g===group)
+ }
+ const spot=$('#spotlight')
+ spot.replaceChildren()
+ const box=el(spot,'div')
+ el(box,'small','本机分析　/　无需模型')
+ el(box,'h3','读一篇，找重点')
+ el(box,'p','抖音 · 小红书 · 微信公众号')
+ button(spot,'社媒阅读',()=>openPlugin('zhixu.reader'),true)
+ spot.hidden=!!query.value||only||group!=='全部'
+}
+function dailyEditor(id,m){
+ const data=market.detail(id),k=id.slice(6)
+ const box=el(detail,'section',null,'daily')
+ el(box,'h3',data.summary,'totals')
+ if(m.privateCard)el(box,'small','不会自动放到首页，不向模型开放摘要。')
+ if(data.extra.length){
+  const ds=el(box,'details')
+  el(ds,'summary',k==='ledger'?'查看各月分类合计':'查看分平台复盘')
+  for(const line of data.extra)el(ds,'p',line)
+ }
+ if(k==='menu'){
+  const recipe=el(box,'section',null,'roll'),filter=el(recipe,'input')
+  filter.placeholder='不想吃的食材（逗号隔开）';filter.maxLength=200
+  const result=el(recipe,'div');let last=''
+  function draw(stock){
+   const item=market.chooseMenu(filter.value,stock,last);last=item.title
+   result.replaceChildren();el(result,'h3',item.title);el(result,'p',item.needs+' · '+item.method)
+   el(result,'small','符合条件 '+item.total+' 道 · '+(stock?'本次按库存名称筛选':'未读取库存'))
+  }
+  button(recipe,'随机抽一道',()=>draw(false),true)
+  button(recipe,'本次允许按库存抽',()=>{if(!market.state().apps['zhixu.pantry'])throw Error('请先安装食材库存并录入食材，或直接随机抽取');draw(true)})
+  el(recipe,'p','没有自选菜谱时使用 6 道示例。按名称匹配有余量且标注日期未过的食材，不判断实际新鲜度、份量或过敏原。')
+ }
+ if(k==='performance')el(box,'p','只有四项都填才计入互动统计。一次曝光可能产生多次互动，不代表独立用户。')
+ if(k==='script')el(box,'p','忽略空白和标点，按输入语速估算，不生成音频。')
+ const form=el(box,'section',null,'entry'),controls={}
+ let editing=null,commit
+ const heading=el(form,'h4','新增记录')
+ const grid=el(form,'div',null,'fieldgrid')
+ for(const f of m.fields){
+  const label=el(grid,'label',f.label,f.type==='textarea'?'across':'')
+  const control=el(label,f.type==='textarea'?'textarea':f.type==='select'?'select':'input')
+  control.ariaLabel=f.label;control.autocomplete='off'
+  if(f.type==='select')for(const opt of f.values)el(control,'option',opt).value=opt
+  else if(f.type==='text'||f.type==='textarea'){control.maxLength=f.max;control.placeholder=f.optional?'选填':'必填'}
+  else if(f.type==='money'){control.inputMode='decimal';control.placeholder='0.00'}
+  else if(f.type==='integer'){control.type='number';control.min=f.min;control.max=f.max;control.value=f.initial}
+  else{
+   control.type=f.type
+   control.value=f.type==='date'?ZhixuDaily.day():f.type==='datetime-local'?ZhixuDaily.now():''
+  }
+  controls[f.name]=control
+ }
+ const refresh=()=>{render();openPlugin(id)}
+ commit=button(form,'保存记录',()=>{
+  const fields=Object.fromEntries(Object.entries(controls).map(([name,control])=>[name,control.value]))
+  market.record(id,fields,editing);refresh();notify(editing===null?'已保存':'已更新')
+ },true)
+ const cancel=button(form,'取消编辑',()=>openPlugin(id));cancel.hidden=true
+ if(!data.records.length){el(box,'p','还没有记录，填写上面的内容即可开始。');return}
+ const search=el(box,'input');search.placeholder='搜索本插件记录';search.type='search';search.ariaLabel=search.placeholder
+ const list=el(box,'div',null,'records')
+ const renderRows=()=>{
+  list.replaceChildren()
+  const terms=search.value.trim().toLowerCase().split(/\s+/)
+  const filtered=data.records.filter(r=>{
+   const hay=[r.line,r.body,...Object.values(r.input)].join(' ').toLowerCase()
+   return terms.every(t=>hay.includes(t))
+  })
+  if(!filtered.length)el(list,'p','没有符合的记录，请换个关键词。')
+  for(const item of filtered){
+   const row=el(list,'section',null,'record')
+   el(row,'b',item.line)
+   if(item.body){
+    const more=el(row,'details')
+    el(more,'summary',k==='flash'?'翻看答案':'查看详情')
+    el(more,'pre',item.body)
+   }
+   if(item.action)button(row,item.action,()=>{market.advance(id,item.index);refresh()})
+   if(item.secondary)button(row,item.secondary,()=>{market.advance(id,item.index,true);refresh()})
+   button(row,'编辑',()=>{
+    editing=item.index;heading.textContent='修改记录'
+    for(const [name,control] of Object.entries(controls))control.value=item.input[name]
+    commit.textContent='保存修改';cancel.hidden=false
+    form.scrollIntoView({block:'nearest'});controls.title.focus()
+   })
+   button(row,'移除',()=>{
+    if(row.querySelector('.deleteCheck'))return
+    const ok=el(row,'div','仅删除这一条记录？','deleteCheck')
+    button(ok,'保留',()=>ok.remove());button(ok,'确认删除',()=>{market.edit(id,item.index);refresh()})
+   })
+  }
+ }
+ search.oninput=renderRows;renderRows()
+}
+
+function render(){
+ const {apps}=market.state()
+ document.body.classList.toggle('dark',!!apps['zhixu.skin'])
+ filters()
+ const tabs=$('#tabs'),list=$('#list')
+ tabs.replaceChildren();list.replaceChildren()
+ for(const [v,label] of [[false,'全部插件'],[true,'已安装 · '+Object.keys(apps).length]])button(tabs,label,()=>{only=v;render()},only===v)
+ button(tabs,'我的卡片 ↓',()=>$('#layouts').scrollIntoView())
+ for(const m of market.find(query.value)){
+  const a=apps[m.id]
+  if(only&&!a||group!=='全部'&&groupOf(m)!==group)continue
+  const item=el(list,'article'),box=el(item,'div')
+  el(box,'b',m.name);el(box,'small','　'+groupOf(m)+' · v'+(a?.version||m.version)+(a&&a.version!==m.version?' · 可更新':''))
+  el(box,'p',m.description)
+  button(item,a?'打开':'查看',()=>openPlugin(m.id),!!a)
+ }
+ if(!list.children.length){el(list,'p','没有匹配的插件。');button(list,'清除筛选',()=>{only=false;group='全部';query.value='';render()})}
+ slots()
+}
+function slots(){
+ const s=market.state(),panel=$('#slots')
+ panel.replaceChildren()
+ for(const [size,id] of Object.entries(s.slots)){
+  const card=id&&market.card(id,size)
+  const section=el(panel,'section',null,'slot')
+  el(section,'b',size+'　')
+  const select=el(section,'select');select.ariaLabel=size+' 卡片'
+  el(select,'option','选择卡片').value=''
+  for(const [key,a] of Object.entries(s.apps)){
+   const m=JSON.parse(Zhixu.bundle(key,a.version))
+   if(m.sizes.includes(size))el(select,'option',m.name).value=key
+  }
+  select.value=id||''
+  select.onchange=()=>{try{market.slot(size,select.value);slots()}catch(e){notify(e.message)}}
+  if(card){
+   const lines=s.apps['zhixu.board']?market.rows(id):card.lines
+   for(const line of lines.length?lines:['暂无记录'])el(section,'div',line)
+   button(section,'打开'+card.title,()=>openPlugin(id))
+  }else el(section,'small',id?'暂无活动任务':'装好后可以在这里换卡')
+ }
+}
+const permissions={'own.records.readwrite':'仅在本浏览器读写本插件记录','todo.read':'读取待办','agenda.read':'读取日程','progress.read':'读取任务进度','host.activeTasks.read':'读取宿主当前任务标题（演示未连接）','ui.theme':'更改外观','ui.expandSlots':'展开已选卡片内容'}
+function backupPanel(id){
+ const section=el(detail,'details',null,'backup')
+ el(section,'summary','备份和恢复本插件记录')
+ el(section,'p','备份为明文文件，只含本插件记录。请妥善保管。恢复只写入空插件，不带安装、权限或账号。')
+ button(section,'导出本地记录',()=>{
+  const file=new Blob([market.backup(id)],{type:'application/json'})
+  const url=URL.createObjectURL(file),a=document.createElement('a')
+  a.href=url;a.download=id+'-'+ZhixuDaily.day()+'.json';a.click()
+  setTimeout(()=>URL.revokeObjectURL(url),3000)
+ })
+ const picker=el(section,'input')
+ picker.type='file';picker.accept='.json';picker.ariaLabel='选择本插件备份'
+ const preview=el(section,'div')
+ picker.onchange=async()=>{
+  const f=picker.files[0]
+  preview.replaceChildren()
+  if(!f)return
+  try{
+   if(f.size>16000000)throw Error('备份文件过大，请重新选择')
+   const text=await f.text()
+   if(!section.isConnected||picker.files[0]!==f)return
+   const info=market.restore(id,text)
+   el(preview,'p','将恢复「'+info.name+'」的 '+info.count+' 条记录。请只用自己的备份。')
+   button(preview,'确认恢复',()=>{
+    market.restore(id,text,true);render();openPlugin(id);notify('恢复完成')
+   },true)
+   button(preview,'取消恢复',()=>{preview.replaceChildren();picker.value=''})
+  }catch(e){notify(e.message)}
+ }
+}
+function stageToLibrary(doc,box,k){
+ const destination='zhixu.'+k
+ const rendered=ZhixuSocial.analyze(doc)
+ const target=JSON.parse(Zhixu.bundle(destination))
+ if(!market.state().apps[destination])throw Error('请先从目录安装「'+target.name+'」，资料没有写入。')
+ box.replaceChildren()
+ el(box,'h4','本次存入「'+target.name+'」 · 可先改内容')
+ const title=el(box,'input')
+ title.maxLength=80;title.ariaLabel='收录标题'
+ title.value=(doc.title||doc.text.split('\n')[0]).slice(0,80)
+ const excerpt=el(box,'textarea')
+ excerpt.ariaLabel='收录提要';excerpt.maxLength=600
+ excerpt.value=rendered.summary.join('\n').slice(0,600)
+ let time
+ if(k==='content'){
+  time=el(box,'input');time.type='datetime-local';time.value=ZhixuDaily.now();time.ariaLabel='计划时间'
+ }
+ el(box,'p','只保存上面的内容和平台名「'+doc.platform+'」，不带作者、链接或账号信息字段。请检查提要内的文字。')
+ button(box,'确认存入'+target.name,()=>{
+  const values=k==='content'?{title:title.value,note:excerpt.value,platform:doc.platform,status:'灵感',start:time.value}:
+   {title:title.value,body:excerpt.value,tags:doc.platform,source:'手动收录 · '+doc.platform}
+  market.record(destination,values)
+  render();box.replaceChildren();el(box,'p','已写入「'+target.name+'」，只保留在本机。')
+ },true)
+ button(box,'取消收录',()=>box.remove())
+}
+function openPlugin(id,bytes){
+ const a=market.state().apps[id],m=JSON.parse(bytes||Zhixu.bundle(id,a?.version))
+ reading?.dispose();reading=null
+ dlg.classList.toggle('wide',!!a&&(id==='zhixu.reader'||!!m.fields))
+ if(!dlg.open)dlg.showModal()
+ dlg.scrollTop=0
+ detail.replaceChildren();$('#warn').textContent=''
+ el(detail,'h2',m.name+' · '+m.version)
+ el(detail,'p',m.description)
+ el(detail,'small','权限 · '+m.permissions.map(k=>permissions[k]||Zhixu.labels[Zhixu.tools.indexOf(k)]).join('、'))
+ if(m.optionalPermissions?.includes('article.digest.once'))el(detail,'p','可选 · 预览并确认后，单次提供文章提要，或收进已安装的知识库、转成选题。离线演示不外发。')
+ if(m.optionalPermissions?.includes('pantry.names.once'))el(detail,'p','可选权限 · 只有点「本次允许按库存抽」才用食材名和有效库存筛选一次。')
+ if(m.sizes.length)el(detail,'p','卡片尺寸　'+m.sizes.join(' / '))
+ if(!a||bytes){
+  if(id==='zhixu.reader')el(detail,'p','安装后五项仍关闭。公开链接需联网，离线页只处理主动选择的快照。')
+  const install=(body)=>{market.install(body,true);render();openPlugin(id);notify('已保存，原有资料保留')}
+  button(detail,a?'同意并更新':'同意并安装',()=>install(bytes||Zhixu.bundle(id)),true)
+  button(detail,'拒绝',()=>{dlg.close();notify('未授权，保持原状')})
+  if(!a&&!bytes)button(detail,'同意试装 1.0.0（S / M）',()=>install(Zhixu.bundle(id,'1.0.0')))
+  return
+ }
+ if(m.fields)dailyEditor(id,m)
+ else if(m.permissions.includes('own.records.readwrite'))editor(id)
+ if(id==='zhixu.reader'){
+  if(m.version==='1.2.0')reading=ZhixuReaderUI.mount(detail,{save:stageToLibrary,cancel:()=>market.cancel(),stage:(doc,box)=>{
+   const preview=market.stageArticle(doc)
+   const proposal=market.propose({pluginId:id,action:'article-digest',args:{}},'demo')
+   el(box,'h4','演示 · 本次仅允许以下提要，60 秒有效')
+   el(box,'pre',JSON.stringify(preview,null,2))
+   button(box,'仅演示批准一次',()=>{market.approve(proposal.token,'demo',true);box.replaceChildren();el(box,'p','本机批准演示完成，未向模型发送。')})
+   button(box,'拒绝本次',()=>{market.cancel();box.remove()})
+  },checkSnapshot:n=>{
+   const key=Zhixu.tools[n>1?4:3]
+   if(!market.state().grants.includes(key))throw Error('请先在下方开启「'+Zhixu.labels[Zhixu.tools.indexOf(key)]+'」')
+  }})
+  reader(m.version)
+ }
+ if(id==='zhixu.brief'||id==='zhixu.activity')el(detail,'p',market.rows(id).join(' · ')||'未连接宿主，暂无任务')
+ if(m.agentCall?.action==='summary')button(detail,'模拟 AI 请求摘要',()=>{
+  const p=market.propose({pluginId:id,action:'summary',args:{}},'demo')
+  const box=el(detail,'section')
+  el(box,'p','演示会话 · 只读 '+m.name+' 摘要，参数为空，最多 10 条，60 秒内一次有效。结果仅在本页显示。')
+  for(const yes of [true,false])button(box,yes?'仅允许一次':'拒绝本次',()=>{
+   box.replaceChildren()
+   if(!yes){market.cancel();notify('已拒绝');return}
+   el(box,'pre',market.approve(p.token,'demo',true).join('\n')||'暂无记录')
+  })
+ })
+ if(m.ownerApprovedAdd)button(detail,'模拟 AI 添加一条',()=>{
+  const value=({agenda:'2030-01-01T09:00',countdown:'2030-01-01',study:30,progress:50})[id.slice(6)]??''
+  const p=market.propose({pluginId:id,action:'add',args:{text:'示例 · 整理资料',value}},'demo')
+  const box=el(detail,'section')
+  el(box,'p','仅写入本机「'+m.name+'」 · '+p.args.text+' '+p.args.value+' · 60 秒有效'+(id==='zhixu.progress'?'，会更新同名项目':''))
+  button(box,'确认写入一次',()=>{market.approve(p.token,'demo',true);render();openPlugin(id);notify('已写入')},true)
+  button(box,'不写入',()=>{market.cancel();box.remove();notify('已拒绝')})
+ })
+ if(m.permissions.includes('own.records.readwrite'))backupPanel(id)
+ el(detail,'hr')
+ const latest=JSON.parse(Zhixu.bundle(id))
+ if(a.version!==latest.version)button(detail,'查看更新 '+latest.version,()=>openPlugin(id,Zhixu.bundle(id)))
+ if(a.prev)button(detail,'回滚至 '+a.prev,()=>{market.remove(id,true);render();openPlugin(id);notify('已回滚，保留兼容槽位与资料')})
+ button(detail,'卸载并保留资料',()=>{market.remove(id);dlg.close();render();notify('已卸载，资料留在本机')})
+}
+function editor(id){
+ const kind=id.slice(6),title=el(detail,'input')
+ title.placeholder=({collect:'要收录的节选',commute:'路线别名',weather:'地点',study:'科目',progress:'项目名（同名更新）',focus:'专注事项'})[kind]||'写点什么…'
+ title.maxLength=120
+ const type=({collect:'text',commute:'number',agenda:'datetime-local',countdown:'date',weather:'number',study:'number',focus:'number',progress:'number'})[kind]
+ let value
+ if(type){value=el(detail,'input');value.type=type;value.placeholder=kind==='collect'?'房间别名（仅草稿）':kind==='weather'?'气温 °C':kind==='progress'?'完成百分比':'分钟';value.ariaLabel=value.placeholder||'日期'}
+ const refresh=()=>{render();openPlugin(id)}
+ const add=button(detail,kind==='focus'?'开始':'保存',()=>{market.add(id,title.value,value?.value);refresh()},true)
+ title.onkeydown=e=>{if(e.key==='Enter')add.click()}
+ market.rows(id).forEach((line,i)=>{
+  const row=el(detail,'nav');el(row,'span',line)
+  if(kind==='todo')button(row,line.startsWith('已完成')?'恢复':'完成',()=>{market.edit(id,i,true);refresh()})
+  button(row,'移除',()=>{market.edit(id,i);refresh()})
+ })
+}
+function reader(version){
+ el(detail,'h3','单项权限')
+ const grants=market.state().grants
+ Zhixu.tools.forEach((tool,i)=>{
+  const on=grants.includes(tool)
+  const row=el(detail,'nav');el(row,'span',Zhixu.labels[i])
+  button(row,on?'关闭':'允许',()=>{market.grant(tool,!on);openPlugin('zhixu.reader')},on)
+  if(!on)return
+  if(i<3){el(detail,'small','离线页不联网。独立阅读器需另行同意，授权不互通。');return}
+  if(version==='1.2.0')return
+  const input=el(detail,'input');input.type='file';input.multiple=i===4;input.accept='.json'
+  const output=el(detail,'pre')
+  button(detail,'本地摘要',async()=>{
+   const files=[...input.files]
+   if(files.length>5||files.some(f=>f.size>180000))throw Error('最多 5 份，每份不超过 180 KB')
+   output.textContent=JSON.stringify(await market.reader(tool,await Promise.all(files.map(f=>f.text()))),null,2)
+  })
+ })
+}
+dlg.onclose=()=>{if(dlg.open)return;reading?.dispose();reading=null;market?.cancel();detail.replaceChildren()}
+$('#close').onclick=()=>dlg.close()
+query.oninput=render
+$('#packageFile').onchange=async e=>{
+ const f=e.target.files[0];e.target.value=''
+ if(!f)return
+ try{
+  if(f.size>4096)throw Error()
+  const bytes=await f.text(),{id,version}=JSON.parse(bytes)
+  if(bytes!==Zhixu.bundle(id,version))throw Error()
+  openPlugin(id,bytes)
+ }catch{notify('此包未通过本版核验，请使用 packages 中的原始文件')}
+}
+try{
+ market=Zhixu.create(localStorage);render()
+ for(const name of ['日常','工作','学习','下厨','旅行','创作','读书'])button($('#layouts'),name,()=>{market.layout(name);render();notify('已换卡，资料不变')})
+ const refreshTimer=setInterval(()=>{
+  try{
+   if(!document.querySelector('.slot :focus')&&document.querySelector('.slot')&&Object.values(market.state().slots).some(k=>['zhixu.focus','zhixu.commute','zhixu.worldtime'].includes(k)))slots()
+  }catch(e){clearInterval(refreshTimer);notify(e.message)}
+ },1000)
+}catch{el($('#list'),'p','无法读取存储，请允许本地存储或恢复备份。原记录未覆盖。')}
+</script></html>

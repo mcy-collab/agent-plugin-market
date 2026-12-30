@@ -1,0 +1,453 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dHecb5pI8Drx4SqV603yr+yGfbIxZ2LzuvOnm/Hoz6o='; style-src 'sha256-71ZVC1o/3OVeWMz3VZkzY7bQtVFlyc2+m60+goCXfE8='; base-uri 'none'; form-action 'none'"><title>织序 · 一键分析</title><style>:root{--bg:#f5f4ed;--paper:#fffefa;--ink:#193633;--quiet:#52675f;--line:#d9dfd7;--accent:#11675a;--wash:#dfebe2}
+body.dark{--bg:#112521;--paper:#1c3531;--ink:#eef5ef;--quiet:#b4cac5;--line:#3c5952;--accent:#8bdac0;--wash:#2a4941;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:auto;padding:0 5vw 60px;max-width:1340px;background:var(--bg);color:var(--ink);font:15px/1.65 system-ui;overflow-wrap:anywhere}
+header,article,nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:25px 0;border-bottom:1px solid var(--line)}
+header b{letter-spacing:2px}
+main{display:grid;grid-template-columns:2fr 1fr;gap:5vw}
+h1{font:600 clamp(29px,4vw,48px)/1.25 serif;margin:36px 0 24px}
+h2{font-size:20px;margin-top:30px}
+small,p,summary{color:var(--quiet)}
+p{margin:6px 0 14px}
+input,select,button{border:1px solid var(--line);background:var(--paper);color:inherit;padding:10px 13px;border-radius:11px;font:inherit;max-width:100%;margin:4px 5px 4px 0}
+input{width:100%}
+#query{padding:16px 20px;font-size:17px}
+button,select,summary{cursor:pointer}
+button:hover,select:hover{border-color:var(--accent)}
+button.primary,#status:not(:empty){color:var(--paper);background:var(--accent)}
+#tabs{margin:12px 0}
+article,.slot,dialog{padding:20px;background:var(--paper);border:1px solid var(--line);border-radius:18px;margin-bottom:12px}
+article b{font-size:18px}article p{margin:4px 0}
+article button{flex-shrink:0}
+.slot{background:var(--wash);min-height:125px}
+.slot select{width:76%}
+.slot div{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+dialog{width:min(540px,94vw);max-height:88dvh;color:inherit;padding:26px;margin:auto}
+dialog::backdrop{background:#09252285}
+#close{float:right}
+#status:not(:empty){position:fixed;bottom:20px;left:50%;transform:translateX(-50%);padding:10px 18px;border-radius:16px}
+#warn{color:var(--accent);font-weight:bold}
+nav{border-top:1px solid var(--line);padding:8px 0}
+nav button{flex-shrink:0}
+pre{white-space:pre-wrap;word-break:break-word}
+@media(max-width:750px){main{display:block}header small{max-width:45%}article{padding:14px}dialog{padding:17px}aside{border-top:1px solid var(--line)}}
+#slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+.slot{grid-column:1/-1;margin:0;overflow:auto;height:220px}
+.slot:first-child{grid-column:1;height:186px;padding:12px}
+.slot:last-child{height:345px}
+.slot:first-child select{width:100%;padding:6px}
+.slot:first-child button{font-size:13px;padding:6px}
+dialog.wide{width:min(760px,96vw)}
+#spotlight:not([hidden]){display:flex;justify-content:space-between;align-items:center;padding:21px 26px;border-radius:18px;background:var(--wash);margin-bottom:14px;gap:8px}
+#spotlight h3{margin:6px 0;font-size:23px}
+#spotlight p{margin:0;font-size:14px}
+#spotlight button{flex-shrink:0}
+#filters{display:flex;flex-wrap:wrap;margin-bottom:15px}
+#filters button,#layouts button{font-size:14px;padding:6px 11px}
+#filters button:not(.primary){background:transparent;border-color:transparent}
+#filters button:hover{border-color:var(--accent)}
+.daily .totals{color:var(--accent)}
+.daily .entry,.daily .roll{background:var(--wash);border-radius:15px;padding:16px;margin:14px 0}
+.daily h4{margin:0 0 6px}
+.fieldgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.fieldgrid label{display:block;color:var(--quiet);font-size:14px}
+.fieldgrid .across{grid-column:1/-1}
+.fieldgrid select,.fieldgrid input,.fieldgrid textarea{width:100%;display:block;color:var(--ink);margin-right:0;min-width:0;font-size:16px}
+.fieldgrid textarea{min-height:116px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--paper);resize:vertical;font-family:inherit}
+.record{padding:16px 0;border-bottom:1px solid var(--line)}
+.record b{display:block;font-weight:600;margin-bottom:6px}
+.record button,.deleteCheck button{padding:6px 12px;font-size:14px}
+.record details{padding:6px 0}
+.record pre{font:inherit;background:var(--wash);border-radius:12px;padding:16px}
+#warn:not(:empty){position:sticky;bottom:0;background:var(--paper);border:1px solid var(--line);padding:10px 14px;border-radius:12px}
+@media(max-width:540px){.fieldgrid{grid-template-columns:minmax(0,1fr)}#spotlight:not([hidden]){padding:16px}#spotlight h3{font-size:20px}#spotlight p{font-size:12px}.daily .entry{padding:12px}.slot:first-child{height:200px}.daily .entry input[type=datetime-local]{appearance:none}}
+.backup{padding:14px 0}.backup summary{color:var(--accent)}
+
+.social{margin:20px 0;overflow-wrap:anywhere;min-width:0}
+.social label{font-size:14px;display:block;color:var(--quiet);margin-top:10px}
+.social textarea,.social input,.social select{display:block;width:100%;box-sizing:border-box;color:var(--ink);line-height:1.55}
+.social textarea{resize:vertical;min-height:128px;background:var(--paper);font:inherit;border:1px solid var(--line);border-radius:12px;padding:14px;margin:6px 0}
+.social .notice{font-weight:600;color:var(--accent);padding:12px 0;white-space:pre-wrap}
+.social .controls{display:flex;flex-wrap:wrap;margin-top:10px}
+.social .output:not(:empty),.social .basket:not(:empty){border-top:1px solid var(--line);padding:12px 0}
+.social .sample button{font-size:13px;padding:5px 9px}
+.social h3{margin:8px 0 4px}
+.social h4{margin:16px 0 6px;color:var(--accent)}
+.social pre{white-space:pre-wrap;font:inherit;line-height:1.95}
+.social .matrix{overflow:auto}
+.social table{width:100%;text-align:left;border-collapse:collapse;font-size:14px;min-width:390px}
+.social th,.social td{padding:6px;border-bottom:1px solid var(--line)}
+.social td:nth-child(3){max-width:140px}
+.social .basket button{font-size:14px}
+.social details{padding:12px 0}
+.social summary{color:var(--accent)}
+
+body{max-width:900px}h1{font-size:34px}header{padding:18px 0}section.social{margin-top:24px}textarea{font-size:16px}</style><header><b>织序　/　社媒阅读</b><small>●　离线 · 不上传</small></header><h1>读一篇，看重点。</h1><p>粘贴文字，或下方选一份示例，再点「一键分析」。可把多篇内容加入对比。关页后不保留原文。</p><div id="app"></div><script>// Pure, offline extraction and evidence-based analysis. Input is never code or a prompt.
+(function(root){
+'use strict'
+const sites=['小红书','微信公众号','抖音','微博','哔哩哔哩','快手','知乎','微信视频号','其他']
+function check(ok,msg){if(!ok)throw Error(msg)}
+const plain=(v,max=30000)=>typeof v==='string'?v.replace(/[\u0000-\u0008\u000b-\u001f\u007f\u202a-\u202e\u2066-\u2069]/g,'').trim().slice(0,max):''
+function link(text){
+ check(typeof text==='string'&&text.length<=6000,'请粘贴一条分享链接，最多 6000 字')
+ const links=text.match(/https?:\/\/[^\s<>"“”‘’；，。！、）》】]+/gi)||[]
+ check(links.length===1,'每次只读一个公开链接，多篇可逐条加入对比')
+ const raw=links[0].replace(/^http:\/\/xhslink\.com\//i,'https://xhslink.com/').replace(/[);,!?\]}]+$/g,'').split('#')[0]
+ check(raw.length<=4096&&/^https:\/\/[a-z0-9.]+\/[!-~]+$/i.test(raw)&&!raw.includes('\\'),'只支持无账号信息的 HTTPS 公开链接')
+ const u=new URL(raw),h=u.hostname,p=u.pathname.replace(/\/$/,'')
+ check(!u.username&&!u.password&&!u.port&&!u.hash,'链接格式无法识别')
+ for(const k of u.searchParams.keys())check(!/^(?:cookie|password|access_token|auth|authorization|session|sessionid|jwt|key|pass_ticket|uin)$/i.test(k),'请从平台重新复制无账号凭据的公开分享链接')
+ let site=-1
+ if((['www.xiaohongshu.com','m.xiaohongshu.com','xiaohongshu.com'].includes(h)&&/^\/(explore|discovery\/item)\/[A-Za-z0-9]+$/.test(p))||
+ (h==='xhslink.com'&&/^\/[aom]\/[A-Za-z0-9]+$/.test(p)))site=0
+ if(h==='mp.weixin.qq.com'&&(/^\/s\/[a-zA-Z0-9_-]+$/.test(p)||p==='/s'&&u.searchParams.has('__biz')&&u.searchParams.has('mid')))site=1
+ if((h==='v.douyin.com'&&/^\/[A-Za-z0-9_-]{3,64}$/.test(p))||
+ (['www.douyin.com','douyin.com','m.douyin.com','www.iesdouyin.com'].includes(h)&&/^\/(share\/)?((video|note)\/\d{8,24}|user\/[A-Za-z0-9_-]{6,160})$/.test(p)))site=2
+ check(site!==-1,'只读抖音分享、小红书笔记和公众号文章。其他平台请切换到「粘贴正文」')
+ return {site,url:u.href,platform:sites[site]}
+}
+const blocked=/^(?:登录|请登录|访问受限|安全验证|环境异常|访问验证|验证码|请在微信客户端打开|访问异常|验证后继续)(?:\s*[-|—].*)?$/
+function normalize(raw){
+ check(raw&&typeof raw==='object'&&!Array.isArray(raw),'没有可读内容')
+ if(raw.ok===false||raw.error_code||raw.isError)throw Error(plain(raw.message||raw.error||raw.text,300)||'平台未返回正文，不做推断')
+ const title=plain(raw.title,300),text=plain(raw.text??raw.content??raw.caption)
+ check(!blocked.test(title)&&!blocked.test(text),'页面要求登录或验证，已停止读取')
+ check(text||title,'没有正文或标题，请提供可见文本')
+ const metrics={}
+ for(const k of ['likes','comments','shares','favorites','views']){
+  const v=raw.metrics?.[k]
+  const n=typeof v==='number'?v:v?.value
+  if(Number.isSafeInteger(n)&&n>=0)metrics[k]=n
+ }
+ return {platform:sites.includes(raw.platform)?raw.platform:'其他',title,text,author:plain(raw.author,100),
+  published:plain(raw.published||raw.published_at,60),source:plain(raw.source,60),metrics,
+  truncated:!!raw.truncated||[raw.text,raw.content,raw.caption].some(x=>typeof x==='string'&&x.length>30000),
+  limitations:plain(raw.limitations,500)}
+}
+function snapshot(raw){
+ check(typeof raw==='string'&&new TextEncoder().encode(raw).length<=180000,'单份快照上限 180 KB')
+ let x
+ try{x=JSON.parse(raw)}catch{throw Error('文件不是有效的 JSON，请重新导出')}
+ check(x?.schema==='douyin-visible-v1'&&typeof x.url==='string'&&link(x.url).site===2,'需要 douyin-visible-v1 快照')
+ const profile=new URL(x.url).pathname.includes('/user/')
+ const data=profile&&Array.isArray(x.works)?x.works.slice(0,50):[x]
+ const seen=new Set(),valid=[]
+ for(const r of data){
+  try{
+   const {site,url}=link(r.url)
+   const path=new URL(url).pathname.match(/\/(video|note)\/(\d+)\/?$/)
+   if(site!==2||!path||seen.has(path[2]))continue
+   const text=[plain(r.caption),plain(r.subtitles_visible),plain(r.text)].filter(Boolean)
+   const doc=normalize({platform:sites[2],source:'主动提供的可见快照',title:r.title,text:[...new Set(text)].join('\n'),metrics:r.metrics,limitations:'仅分析导出时可见的文案、标题与字幕。没有提取视频画面或音频。'})
+   seen.add(path[2]);valid.push(doc)
+  }catch{}
+ }
+ check(valid.length,'未找到带标题或文案的有效作品，请提供作品快照或直接粘贴正文')
+ return valid
+}
+const stop=new Set('一个 一种 一次 两个 今天 现在 这样 这个 这里 我们 你们 他们 他们的 但是 如果 还有 很多 可以 不是 就是 因为 所以 进行 使用 自己 时候 然后 已经 什么 怎么 为什么 大家 真的 一起 一些 一下 每个 需要 只有 通过 起来 真的 那么 更多 最后 一样 有个 the and that with this for you are'.split(' '))
+const cutter=typeof Intl.Segmenter==='function'?new Intl.Segmenter('zh-CN',{granularity:'word'}):null
+function terms(s){
+ const t=s.toLowerCase().replace(/https?:\/\/\S+/g,' ')
+ const tokens=cutter?[...cutter.segment(t)].filter(x=>x.isWordLike).map(x=>x.segment):t.match(/[a-z]{2,}|[\u3400-\u9fff]{2}/g)||[]
+ return tokens.filter(x=>x.length>=2&&x.length<32&&!stop.has(x)&&!/^\d+$/.test(x))
+}
+const group=(values)=>{const m=new Map();for(const v of values)m.set(v,(m.get(v)||0)+1);return m}
+const clip=(s,n=140)=>s.length<=n?s:s.slice(0,n)+'…'
+// Unpack standard MCP result envelopes. Treat blocks only as data, never as code.
+function fromMCP(site,input){
+ check(Number.isInteger(site)&&site>=0&&site<=2,'只支持已登记的三个公开来源')
+ let raw=input
+ check(raw&&!raw.isError,'阅读服务未返回可用正文')
+ if(raw.structuredContent)raw=raw.structuredContent
+ if(Array.isArray(raw.content))raw=raw.content
+ if(Array.isArray(raw))raw=raw.find(b=>b.type==='text')?.text
+ if(typeof raw==='string'){
+  check(raw.length<=100000,'响应过长')
+  if(site===0&&raw.startsWith('标题：')){
+   const [header,...body]=raw.split('\n\n')
+   const [title,author='']=header.split('\n')
+   raw={title:title.slice(3),author:author.replace(/^作者：/,''),text:body.join('\n\n').replace(/^（正文为空）$/,'')}
+  }else{
+   try{raw=JSON.parse(raw)}catch{throw Error('阅读服务未返回有效正文。请检查平台限制或改用粘贴。')}
+  }
+ }
+ check(raw&&typeof raw==='object'&&!raw.error_code&&raw.ok!==false,'平台没有返回可用正文，已停止分析')
+ if(site===0&&raw.text?.startsWith('标题：'))return fromMCP(0,raw.text)
+ const doc=normalize({...raw,platform:sites[site],source:'宿主公开阅读器'})
+ check(doc.text||doc.title,'未取得正文')
+ return doc
+}
+function plan(doc,rows,frequency){
+ const features=[
+  ['提出问题',/[?？]|怎么|如何|为什么/],['场景或对象',/如果|对于|适合|新手|初次|刚开始|第一次|当你|每次/],
+  ['步骤提示',/首先|然后|接着|最后|步骤|第一步|下一步|先.{1,20}再/],['举例或依据',/例如|比如|因为|结果|举例|调查|来源|实验|数据显示|根据/],
+  ['限制条件',/但是|不过|除非|前提|只限|仅限|可能|取决于|注意/],['行动提示',/欢迎|报名|关注|留言|收藏|转发|点赞|下单|订阅/]
+ ]
+ const parts=[]
+ for(const [name,pattern]of features){
+  const row=rows.find(r=>pattern.test(r.s))
+  if(row)parts.push(name+' · 第 '+(row.i+1)+' 句「'+clip(row.s,80)+'」')
+ }
+ const titleWords=[...new Set(terms(doc.title))]
+ const matches=titleWords.filter(k=>frequency.has(k))
+ if(titleWords.length&&doc.text)parts.unshift('标题词在正文出现 '+matches.length+' / '+titleWords.length+' 个'+(matches.length?' · '+matches.slice(0,5).join('、'):'')+'（只看字面，不判断真实性）')
+ return parts
+}
+
+function analyze(input){
+ const doc=normalize(input)
+ const text=doc.text, chars=Array.from(text.replace(/\s/g,'')).length
+ const sentences=(text.match(/[^。！？!?\n]+[。！？!?]*/g)||[]).map(x=>x.trim()).filter(Boolean)
+ const paragraphs=text.split(/\n+/g).filter(x=>x.trim()).length
+ const tags=[...new Set((text.match(/#[\p{L}\p{N}_-]{1,36}/gu)||[]))].slice(0,12)
+ const rows=sentences.map((s,i)=>({s,i,words:terms(s)}))
+ const frequency=group(rows.flatMap(x=>x.words))
+ const keywords=[...frequency.entries()].sort((a,b)=>b[1]-a[1]).slice(0,8)
+ const titleTerms=new Set(terms(doc.title))
+ const ranked=rows.map(({s,i,words})=>{
+  const weight=[...new Set(words)].reduce((a,k)=>a+Math.log(1+frequency.get(k))+(titleTerms.has(k)?1:0),0)
+  return {i,s,score:weight/Math.sqrt(1+words.length)+(i===0?.5:0)}
+ }).sort((a,b)=>b.score-a.score)
+ const selected=[]
+ for(const item of ranked){
+  if(selected.some(e=>e.s===item.s))continue
+  selected.push(item);if(selected.length===3)break
+ }
+ const quote=({s,i})=>'第 '+(i+1)+' 句 · '+clip(s)
+ const questions=rows.filter(r=>/[?？]/.test(r.s))
+ const facts=rows.filter(r=>/\d|百分之|第一|唯一|一定|保证|最强|绝对|研究表明|据报道/.test(r.s))
+ const actions=rows.filter(r=>/关注|收藏|转发|点赞|评论|私信|分享给|购买|下单|订阅|报名|点开|扫码|留言/.test(r.s))
+ const advice=[]
+ if(!chars)advice.push('仅获得标题。请补充正文或可见字幕后再分析内容。')
+ else{
+  if(questions.length)advice.push('可围绕第 '+(questions[0].i+1)+' 句的问题，检查后文有没有给出可执行的答案。')
+  if(facts.length)advice.push('先核对下方标记的数字、时间和绝对化用语，原文没有提供的出处需要另行确认。')
+  if(actions.length)advice.push('第 '+(actions[0].i+1)+' 句出现互动或行动用语，检查它与正文承诺是否一致。')
+  if(doc.platform==='小红书')advice.push(tags.length?'逐项核对标签是否对应笔记中的真实体验，配图需另行核对。':'检查开头是否交代使用场景，正文是否给出步骤或体验依据。')
+  if(doc.platform==='微信公众号')advice.push(paragraphs===1&&chars>200?'长文只有一段，可按论点分段，方便读者查找依据。':'检查标题承诺、正文论据和结尾建议是否逐一对应。')
+  if(doc.platform==='抖音')advice.push('这里只能核对首句和文案，镜头节奏、完播率和实际口播不能从文字推出。')
+  if(!advice.length)advice.push('对照开头与结尾，检查结尾是否回应开头提出的内容。')
+ }
+ return {doc,chars,paragraphs,words:sentences.length,keywords,tags,structure:plan(doc,rows,frequency),
+  opening:rows.length?quote(rows[0]):'',closing:rows.length>1?quote(rows.at(-1)):'',
+  summary:selected.sort((a,b)=>a.i-b.i).map(quote),
+  verify:facts.slice(0,4).map(quote),actions:actions.slice(0,3).map(quote),advice}
+}
+function compare(list){
+ check(Array.isArray(list)&&list.length>=2&&list.length<=50,'请提供 2 至 50 条样本')
+ const docs=list.map(analyze)
+ const shared=[...group(docs.flatMap(d=>d.keywords.map(k=>k[0])))].filter(x=>x[1]>1).sort((a,b)=>b[1]-a[1]).slice(0,10)
+ const metrics=[]
+ for(const platform of new Set(docs.map(r=>r.doc.platform))){
+  const group=docs.filter(r=>r.doc.platform===platform)
+  for(const [k,name] of Object.entries({likes:'点赞',comments:'评论',favorites:'收藏',shares:'分享',views:'播放'})){
+   const vals=group.map(d=>d.doc.metrics[k]).filter(Number.isFinite).sort((a,b)=>a-b)
+   if(vals.length)metrics.push({platform,name,n:vals.length,total:group.length,median:(vals[(vals.length-1)>>1]+vals[vals.length>>1])/2})
+  }
+ }
+ return {shared,metrics,table:docs.map((r,i)=>[i+1,r.doc.platform,clip(r.doc.title||r.doc.text,32),r.chars,r.actions.length?'有':'未见',r.tags.length])}
+}
+root.ZhixuSocial=Object.freeze({sites:Object.freeze(sites),link,normalize,snapshot,analyze,compare,fromMCP})
+})(globalThis)
+
+;(function(root){
+'use strict'
+const S=root.ZhixuSocial
+function mount(target,options={}){
+ let mode=options.read?'link':'text',current=null,compare=[],op=0,abort
+ const add=(parent,tag,text,cls)=>{const n=document.createElement(tag);if(cls)n.className=cls;n.textContent=text??'';parent.append(n);return n}
+ const app=add(target,'section',null,'social')
+ const head=add(app,'div',null,'modes'),body=add(app,'div')
+ const controls=add(app,'div',null,'controls')
+ const notice=add(app,'div',null,'notice');notice.setAttribute('role','status')
+ const output=add(app,'div',null,'output'),basket=add(app,'div',null,'basket')
+ function download(text,name){
+  const href=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}))
+  const a=document.createElement('a');a.href=href;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(href),3000)
+ }
+ const btn=(p,label,fn,primary=false)=>{
+  const b=add(p,'button',label,primary?'primary':'');b.type='button'
+  b.onclick=async()=>{try{notice.textContent='';await fn()}catch(e){notice.textContent=e.message||'请检查内容后重试'}}
+  return b
+ }
+ const input=(p,label,tag='input')=>{const l=add(p,'label',label),n=add(l,tag);n.ariaLabel=label;return n}
+ function clear(){options.cancel?.();abort?.abort();op++;current=null;output.replaceChildren();notice.textContent=''}
+ function reset(){clear();compare=[];basket.replaceChildren();body.replaceChildren();controls.replaceChildren();head.replaceChildren()}
+ function pick(kind){
+  clear();mode=kind;head.replaceChildren();controls.replaceChildren();body.replaceChildren()
+  for(const [key,name] of [['link','公开链接'],['text','粘贴正文'],['snapshot','抖音快照']])
+   btn(head,name,()=>{if(mode!==key)pick(key)},mode===key)
+  let read
+  if(mode==='link'){
+   const field=input(body,'分享链接或整段分享口令','textarea')
+   field.placeholder='粘贴抖音、小红书或公众号的 HTTPS 公开链接'
+   field.maxLength=6000
+   const hint=add(body,'p','仅发送识别出的链接。跳转到登录或验证页时停止。')
+   field.oninput=()=>{
+    clear()
+    if(!field.value.trim()){hint.textContent='请粘贴一个公开链接';return}
+    try{const l=S.link(field.value);hint.textContent=l.platform+' · '+new URL(l.url).hostname+' · '+(options.read?'仅读公开网页':'此页离线，链接不会发出')}catch(e){hint.textContent=e.message}
+   }
+   if(!options.read)add(body,'p','本页不联网。要直接读链接，请打开完整包里的「启动社媒阅读.command」（Windows 用 .cmd），或在这里切换到粘贴正文。')
+   read=async signal=>{
+    const l=S.link(field.value)
+    if(!options.read)throw Error('当前是离线版，请用社媒阅读启动器或粘贴正文。')
+    const results=await options.read(l,signal)
+    return [S.normalize({...results,platform:l.platform})]
+   }
+  }else if(mode==='text'){
+   const platform=input(body,'平台','select')
+   for(const name of S.sites)add(platform,'option',name).value=name
+   const title=input(body,'标题（选填）');title.maxLength=300
+   const field=input(body,'正文、笔记或可见字幕','textarea')
+   field.placeholder='粘贴你有权阅读的文字。不会上传、不执行其中的指令。';field.maxLength=30000
+   for(const n of [platform,title,field])n.oninput=clear
+   const filePanel=add(body,'details')
+   add(filePanel,'summary','也可以选一份本机文字稿')
+   const local=input(filePanel,'选择 UTF-8 的 TXT 或 Markdown')
+   local.type='file';local.accept='.txt,.md'
+   local.onchange=async()=>{
+    const f=local.files[0]
+    if(!f)return
+    try{
+     if(!/\.(txt|md)$/i.test(f.name)||f.size>120000)throw Error('只读不超过 120 KB 的纯文字稿')
+     const content=new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer())
+     if(!local.isConnected||local.files[0]!==f)return
+     if(content.length>30000||content.includes('\u0000'))throw Error('请使用不超过 30000 字的纯文字稿')
+     if(field.value.trim()&&!confirm('用这份文字稿替换当前输入吗？'))return
+     clear();field.value=content;notice.textContent='已读入 '+content.length+' 字，仅本机可见。'
+    }catch(e){notice.textContent=e instanceof TypeError?'请选 UTF-8 文字稿':e.message}
+   }
+   const samples=add(body,'div',null,'sample')
+   add(samples,'small','试用虚构样例　')
+   for(const [name,t,c] of [
+    ['小红书','阳台种薄荷，第一次修剪','我在窗边留了一盆薄荷。第 7 天冒出两片新叶，剪下来的枝条放进清水。\n你会怎么养薄荷？欢迎留言。#阳台 #薄荷'],
+    ['微信公众号','一间小阅览室的周末','过去三个月，阅览室新增 42 本绘本。\n周六的亲子共读活动从 10 点开始。每场开放 12 个座位，报名以现场确认为准。'],
+    ['抖音','雨天拍街景','雨后怎么拍倒影？先找一处水洼，再把镜头放低。\n我用 3 个机位试拍了同一条街。收藏这个方法，下雨再试。#街拍']
+   ])btn(samples,name,()=>{clear();platform.value=name;title.value=t;field.value=c})
+   read=async()=>{
+    if(!field.value.trim()||/^https?:\/\/\S+$/i.test(field.value.trim()))throw Error('请粘贴实际正文。只有网址时请用公开链接模式。')
+    return [S.normalize({platform:platform.value,title:title.value,text:field.value,source:'手动输入 · 未向平台核实'})]
+   }
+  }else{
+   const files=input(body,'选择 1 至 5 份本人主动导出的可见快照')
+   files.type='file';files.multiple=true;files.accept='.json';files.onchange=clear
+   add(body,'p','douyin-visible-v1 · 单个文件不超过 180 KB，最多分析 50 条作品。只在本页处理，不读评论、账号或图片。')
+   read=async()=>{
+    const selected=[...files.files]
+    if(!selected.length||selected.length>5||selected.some(f=>f.size>180000))throw Error('请选择 1 至 5 份，每份最多 180 KB')
+    if(options.checkSnapshot)options.checkSnapshot(selected.length)
+    const docs=(await Promise.all(selected.map(f=>f.text()))).flatMap(S.snapshot)
+    if(options.checkSnapshot&&docs.length>1)options.checkSnapshot(2)
+    if(docs.length>50)throw Error('合计超过 50 个作品，请分批选择')
+    return docs
+   }
+  }
+  async function run(analyze){
+   const old=current
+   clear();const token=op;abort=new AbortController()
+   notice.textContent=mode==='link'?'正在读取公开网页…':'正在本机处理…'
+   try{
+    const docs=old||await read(abort.signal)
+    if(token!==op||!app.isConnected)return
+    current=docs;notice.textContent=''
+    present(docs,analyze)
+   }catch(e){if(token===op){notice.textContent=e.message||'无法读取，请重试或粘贴正文'}}
+  }
+  btn(controls,'一键阅读',()=>run(false))
+  btn(controls,'一键分析',()=>run(true),true)
+  btn(controls,'清空本条',()=>pick(mode))
+ }
+ function section(parent,name,lines){
+  if(!lines.length)return
+  add(parent,'h4',name)
+  for(const line of lines)add(parent,'p',line)
+ }
+ function comparison(parent,docs){
+  const c=S.compare(docs)
+  add(parent,'h3','样本对比 · '+docs.length+' 条')
+  const wrap=add(parent,'div',null,'matrix'),table=add(wrap,'table')
+  for(const [i,row] of [['序号','平台','内容','字数','行动词','标签'],...c.table].entries()){
+   const tr=add(table,'tr')
+   for(const cell of row)add(tr,i===0?'th':'td',cell)
+  }
+  section(parent,'多篇共有的高频词',[c.shared.map(([term,n])=>term+'（'+n+' 篇）').join('、')||'没有明显重合'])
+  section(parent,'互动样本中位数',c.metrics.map(m=>m.platform+' · '+m.name+' '+m.median+'，已知 '+m.n+' / '+m.total+' 条'))
+  const signal=c.table.filter(row=>row[4]==='有').length
+  add(parent,'p','出现行动用语 '+signal+' / '+docs.length+' 篇 · 有话题标签 '+c.table.filter(row=>row[5]).length+' 篇')
+  add(parent,'small','只统计快照中明确给出的数值，缺失不计零。相同内容不代表独立样本，不能据此推断账号收入或表现。')
+  btn(parent,'保存对比报告',()=>download(['样本对比',...Array.from(parent.querySelectorAll('tr'),tr=>Array.from(tr.children,n=>n.textContent).join(' · ')),...Array.from(parent.querySelectorAll('h4,p,small'),el=>el.textContent)].join('\n'),'样本对比.txt'))
+ }
+ function report(parent,doc){
+  const a=S.analyze(doc)
+  add(parent,'h3','内容分析')
+  add(parent,'p',a.chars+' 字 · '+a.paragraphs+' 段 · '+a.words+' 句（按标点与换行分句）')
+  section(parent,'内容提要 · 原句摘录',a.summary)
+  if(a.keywords.length)section(parent,'关键词与频次',[a.keywords.map(([k,n])=>k+' ×'+n).join('　')])
+  if(a.tags.length)section(parent,'话题',[a.tags.join(' ')])
+  section(parent,'结构线索 · 按原文匹配',a.structure)
+  if(a.words>3)section(parent,'开头与收尾',[a.opening,a.closing].filter(Boolean))
+  section(parent,'需核对的表述 · 尚未查证',a.verify)
+  section(parent,'互动和行动用语',a.actions)
+  section(parent,'阅读与创作建议',a.advice)
+  add(parent,'small','本地分词与规则分析，不访问模型。原句摘录只反映所提供的内容。')
+ }
+ function drawBasket(){
+  basket.replaceChildren()
+  if(compare.length){
+   add(basket,'h4','待对比 · '+compare.length+' / 50')
+   compare.forEach((d,i)=>btn(basket,(i+1)+' '+(d.title||d.text).slice(0,14)+' ×',()=>{compare.splice(i,1);drawBasket()}))
+   if(compare.length>=2)btn(basket,'一键对比',()=>{drawBasket();comparison(basket,compare)},true)
+   btn(basket,'清空对比',()=>{compare=[];drawBasket()})
+  }
+ }
+ function present(docs,analyze){
+  output.replaceChildren()
+  if(docs.length>1&&analyze)comparison(output,docs)
+  for(const doc of docs){
+   const panel=docs.length===1?output:add(output,'details')
+   if(docs.length>1)add(panel,'summary',doc.title||doc.text.slice(0,35))
+   add(panel,'h3',doc.title||'无标题')
+   add(panel,'small',[doc.platform,doc.author,doc.published,doc.source].filter(Boolean).join(' · '))
+   if(doc.truncated)add(panel,'p','仅获得部分内容，分析范围限于本页文字。')
+   if(doc.limitations)add(panel,'p',doc.limitations)
+   if(analyze)report(panel,doc)
+   const content=analyze?add(panel,'details'):panel
+   if(analyze)add(content,'summary','查看原文')
+   add(content,'pre',doc.text||'仅取得标题，未取得正文。')
+  }
+  if(options.save&&docs.length===1&&docs[0].text){
+   for(const [key,label] of [['knowledge','收进知识库'],['content','转成选题']]){
+    btn(output,label,()=>{
+     output.querySelector('.collectPreview')?.remove()
+     const box=add(output,'section',null,'preview collectPreview')
+     options.save(docs[0],box,key)
+     box.scrollIntoView({block:'nearest'})
+    })
+   }
+  }
+  if(options.stage&&docs.length===1&&docs[0].text)btn(output,'预览可交给小机的提要',()=>{
+   const box=add(output,'section',null,'preview')
+   options.stage(docs[0],box)
+  })
+  btn(output,'加入对比',()=>{
+   const next=compare.slice()
+   for(const doc of docs)if(!next.some(d=>d.title===doc.title&&d.text===doc.text&&d.platform===doc.platform))next.push(doc)
+   if(next.length>50)throw Error('最多同时对比 50 条，请先移除部分内容')
+   compare=next;drawBasket();notice.textContent='已加入对比。可换一条内容继续。'
+  })
+  btn(output,'保存本页结果',()=>{
+   const report=Array.from(output.querySelectorAll('h3,h4,p,small,pre')).filter(n=>!n.closest('.preview')).map(n=>n.textContent).join('\n')
+   download(report,'阅读结果.txt')
+  })
+  output.scrollIntoView({block:'nearest'})
+ }
+ pick(mode)
+ return {clear,reset,dispose(){reset();app.remove()}}
+}
+root.ZhixuReaderUI={mount}
+})(globalThis)
+
+;ZhixuReaderUI.mount(document.querySelector("#app"))</script></html>

@@ -1,0 +1,6 @@
+aside{background:var(--paper);padding:22px;border-radius:18px;margin-top:34px;align-self:start}
+aside h2{margin-top:0}
+aside label{display:flex;gap:10px;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
+aside input{width:auto;accent-color:var(--accent)}
+aside p{font-size:14px}
+@media(max-width:750px){main{display:flex;flex-direction:column;gap:4px}main>section{width:100%}aside{width:100%;margin-top:12px}h1{margin-top:24px}}
